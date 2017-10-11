@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { ValidEmailService } from '../../app/services/valid-email.service';
-import { FavouritesPage } from  '../favourites/favourites';
+import { TabsPage } from  '../tabs/tabs';
 import { SignUpPage } from '../sign-up/sign-up';
 import { AlertController } from 'ionic-angular';
 import { AuthenticationService } from '../../app/services/authentication.service';
@@ -37,7 +37,7 @@ export class RegistrationPage {
     if ( localStorage.getItem('token') ){
 
       setTimeout(() => {
-        this.navCtrl.push(FavouritesPage);
+        this.navCtrl.push(TabsPage);
       }, 1300);
 
     }else{
@@ -109,7 +109,7 @@ export class RegistrationPage {
         data => {
           localStorage.setItem('token', data.token);
           loading.dismiss();
-          this.navCtrl.push(FavouritesPage);
+          this.navCtrl.push(TabsPage);
         },
         error => {
 

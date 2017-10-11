@@ -51,7 +51,10 @@ import { Camera } from '@ionic-native/camera';
     AboutPage,
     ContactPage,
     HomePage,
-    TabsPage
+    TabsPage,
+    RegistrationPage,
+    SignUpPage,
+    FavouritesPage,
   ],
   imports: [
     BrowserModule,
@@ -66,7 +69,10 @@ import { Camera } from '@ionic-native/camera';
     AboutPage,
     ContactPage,
     HomePage,
-    TabsPage
+    TabsPage,
+    RegistrationPage,
+    SignUpPage,
+    FavouritesPage,
   ],
   providers: [
     StatusBar,

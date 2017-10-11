@@ -5,7 +5,7 @@ import { ValidEmailService } from '../../app/services/valid-email.service';
 import { AlertController } from 'ionic-angular';
 import { LoadingController } from 'ionic-angular';
 import { AuthenticationService } from '../../app/services/authentication.service';
-import { FavouritesPage } from  '../favourites/favourites';
+import { TabsPage } from  '../tabs/tabs';
 import { Camera, CameraOptions } from '@ionic-native/camera';
 import { ImagesService } from '../../app/services/images.service';
 
@@ -156,7 +156,7 @@ export class SignUpPage {
                     console.log(data.token);
                     localStorage.setItem('token', data.token);
                     loading.dismiss();
-                    this.navCtrl.push(FavouritesPage);
+                    this.navCtrl.push(TabsPage);
                   }
                 );
 
