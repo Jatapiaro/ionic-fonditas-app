@@ -31,19 +31,33 @@ import { RegistrationPage } from '../pages/registration/registration';
 import { SignUpPage } from '../pages/sign-up/sign-up';
 
 
-///////////// Favourites Page /////////////
+///////////// Favourites Pages /////////////
 /*
 * Each time you create a new page, add it on the declarations array
 * and also on the entryComponents array
 */
 import { FavouritesPage } from  '../pages/favourites/favourites';
 
+///////////// Order Pages /////////////
+/*
+* Each time you create a new page, add it on the declarations array
+* and also on the entryComponents array
+*/
+import { OrderPage } from '../pages/order/order';
 
 ///////////// Native Plugins /////////////
 /*
 * Each time you add a new native plugin, add it on the providers Array
 */
 import { Camera } from '@ionic-native/camera';
+
+
+///////////// Native Plugins /////////////
+/*
+* Each time you add a new pipe, add it on the declarations Array
+* Please on the //Pipes section
+*/
+import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
 
 @NgModule({
   declarations: [
@@ -52,15 +66,20 @@ import { Camera } from '@ionic-native/camera';
     ContactPage,
     HomePage,
     TabsPage,
+    OrderPage,
+    //Pages
     RegistrationPage,
     SignUpPage,
     FavouritesPage,
+    //Pipes,
+    LisToTextPipe,
   ],
   imports: [
     BrowserModule,
     HttpModule,
     IonicModule.forRoot(MyApp,{
       backButtonText: 'Regresar',
+      tabsHideOnSubPages: true,
     }),
   ],
   bootstrap: [IonicApp],
@@ -73,6 +92,7 @@ import { Camera } from '@ionic-native/camera';
     RegistrationPage,
     SignUpPage,
     FavouritesPage,
+    OrderPage,
   ],
   providers: [
     StatusBar,

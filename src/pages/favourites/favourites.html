@@ -14,5 +14,69 @@
 
 
 <ion-content padding>
+  <ion-card *ngFor="let fonda of fondas">
 
+    <ion-item>
+      <ion-fab middle right>
+        <button ion-fab mini>
+          <ion-icon name='list-box'></ion-icon>
+        </button>
+      </ion-fab>
+      <ion-avatar item-start>
+        <img [src]="fonda.image">
+      </ion-avatar>
+      <h2>{{fonda.name}}</h2>
+      <p>Atendida por: Fulano</p>
+    </ion-item>
+
+    <div style="position: relative">
+      <img [src]="fonda.image">
+    </div>
+
+    <ion-item>
+      <ion-icon color="subtle" large item-start name='icon-food'></ion-icon>
+      <h2>Entradas</h2>
+      <p class="text-as-paragraph">{{ fonda.dayMenu.starters | listToText}}</p>
+    </ion-item>
+    <ion-item>
+      <ion-icon color="subtle" large item-start name='restaurant'></ion-icon>
+      <h2>Plato Fuerte</h2>
+      <p class="text-as-paragraph">{{ fonda.dayMenu.mainDish | listToText}}</p>
+    </ion-item>
+    <ion-item>
+      <ion-icon color="subtle" large item-start name='ice-cream'></ion-icon>
+      <h2>Postres</h2>
+      <p class="text-as-paragraph">{{ fonda.dayMenu.desserts | listToText}}</p>
+    </ion-item>
+    <ion-item>
+      <ion-icon color="subtle" large item-start name='beer'></ion-icon>
+      <h2>Bebidas</h2>
+      <p class="text-as-paragraph">{{ fonda.dayMenu.drinks | listToText}}</p>
+    </ion-item>
+
+    <ion-row no-padding>
+      <ion-col>
+        <button ion-button clear small icon-start>
+          <ion-icon name='star'></ion-icon>
+          Favorito
+        </button>
+      </ion-col>
+      <ion-col text-center>
+        <button (click)="goToOrder(fonda);" ion-button clear small icon-start>
+          <ion-icon name='list-box'></ion-icon>
+          Ordenar
+        </button>
+      </ion-col>
+      <ion-col text-right>
+        <button ion-button clear small color="primary" clear item-end icon-start>
+          <ion-icon name='navigate'></ion-icon>
+          Ruta
+        </button>
+      </ion-col>
+    </ion-row>
+
+  </ion-card>
+
+
+ <!-- Real floating action button, fixed. It will not scroll with the content -->
 </ion-content>
