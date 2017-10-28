@@ -9,11 +9,12 @@ export class RestaurantsService {
 
   public restaurants () {
     return this.httpService.makeGet('restaurants', true).map(
-      res=>{
+      res => {
         localStorage.setItem( 'token', res.headers.get('Authorization') );
-        return res.json();
+        return res.json().restaurants;
       },
-      error=>{
+      error => {
+        localStorage.setItem( 'token', error.headers.get('Authorization') );
         console.log(error);
       }
     );

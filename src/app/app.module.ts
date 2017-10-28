@@ -21,7 +21,7 @@ import { AuthenticationService } from '../app/services/authentication.service';
 import { ValidEmailService } from '../app/services/valid-email.service';
 import { ImagesService } from '../app/services/images.service';
 import { RestaurantsService } from '../app/services/restaurants.service';
-
+import { OrdersService } from '../app/services/orders.service';
 
 ///////////// Registration Pages /////////////
 /*
@@ -102,6 +102,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     AuthenticationService,
     ValidEmailService,
     RestaurantsService,
+    OrdersService,
     Camera,
     ImagesService,
     {provide: ErrorHandler, useClass: IonicErrorHandler}

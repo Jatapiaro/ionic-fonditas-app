@@ -16,7 +16,7 @@
 <ion-content padding>
 
   <!-- List for entries -->
-  <ion-list *ngIf="fonda.dayMenu.starters.length > 0">
+  <ion-list *ngIf="restaurant.dayMenu.starters.length > 0">
 
     <ion-list-header>
       <ion-icon name="icon-food"></ion-icon>
@@ -25,7 +25,7 @@
 
     <ion-card>
 
-      <ion-row *ngFor="let item of fonda.dayMenu.starters; let i = index;">
+      <ion-row *ngFor="let item of restaurant.dayMenu.starters; let i = index;">
 
         <ion-col>
           <ion-item>
@@ -56,7 +56,7 @@
 
 
   <!-- List for middle dish -->
-  <ion-list *ngIf="fonda.dayMenu.midDish.length > 0">
+  <ion-list *ngIf="restaurant.dayMenu.midDish.length > 0">
 
     <ion-list-header>
       <ion-icon name="egg"></ion-icon>
@@ -65,7 +65,7 @@
 
     <ion-card>
 
-      <ion-row *ngFor="let item of fonda.dayMenu.midDish; let i = index;">
+      <ion-row *ngFor="let item of restaurant.dayMenu.midDish; let i = index;">
 
         <ion-col>
           <ion-item>
@@ -95,7 +95,7 @@
   <!-- End of list for middle dish -->
 
   <!-- List for main dish -->
-  <ion-list *ngIf="fonda.dayMenu.mainDish.length > 0">
+  <ion-list *ngIf="restaurant.dayMenu.mainDish.length > 0">
 
     <ion-list-header>
       <ion-icon name="restaurant"></ion-icon>
@@ -104,7 +104,7 @@
 
     <ion-card>
 
-      <ion-row *ngFor="let item of fonda.dayMenu.mainDish">
+      <ion-row *ngFor="let item of restaurant.dayMenu.mainDish">
 
         <ion-col>
           <ion-item>
@@ -135,7 +135,7 @@
   <!-- End of list for main dish -->
 
   <!-- List for desserts -->
-  <ion-list *ngIf="fonda.dayMenu.desserts.length > 0">
+  <ion-list *ngIf="restaurant.dayMenu.desserts.length > 0">
 
     <ion-list-header>
       <ion-icon name="ice-cream"></ion-icon>
@@ -144,7 +144,7 @@
 
     <ion-card>
 
-      <ion-row *ngFor="let item of fonda.dayMenu.desserts">
+      <ion-row *ngFor="let item of restaurant.dayMenu.desserts">
 
         <ion-col>
           <ion-item>
@@ -174,7 +174,7 @@
   <!-- End of list for desserts -->
 
   <!-- List for drinks -->
-  <ion-list *ngIf="fonda.dayMenu.drinks.length > 0">
+  <ion-list *ngIf="restaurant.dayMenu.drinks.length > 0">
 
     <ion-list-header>
       <ion-icon name="beer"></ion-icon>
@@ -183,7 +183,7 @@
 
     <ion-card>
 
-      <ion-row *ngFor="let item of fonda.dayMenu.drinks">
+      <ion-row *ngFor="let item of restaurant.dayMenu.drinks">
 
         <ion-col>
           <ion-item>
@@ -216,7 +216,7 @@
 </ion-content>
 
 <ion-footer *ngIf="cart.total > 0">
-  <button ion-button icon-end full>
+  <button (click)="order();" ion-button icon-end full>
     Total: {{ cart.total | currency:'MXN':true:'1.2-2' }} - Ver el carrito
     <ion-icon name="cart"></ion-icon>
   </button>

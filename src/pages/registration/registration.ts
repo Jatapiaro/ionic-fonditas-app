@@ -107,7 +107,7 @@ export class RegistrationPage {
 
       this.authenticationService.authenticate(JSON.stringify(data)).subscribe(
         data => {
-          localStorage.setItem('token', `Bearer ${data.token}`);
+          localStorage.setItem('token', `Bearer ${data}`);
           loading.dismiss();
           this.navCtrl.push(TabsPage);
         },

@@ -18,7 +18,7 @@ import { LoadingController } from 'ionic-angular';
 })
 export class FavouritesPage {
 
-  fondas : any[] = [
+  restaurants : any[] = [
 
   ];
 
@@ -31,7 +31,7 @@ export class FavouritesPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad FavouritesPage');
-    console.log(this.fondas);
+    console.log(this.restaurants);
   }
 
   ionViewWillEnter() {
@@ -50,9 +50,9 @@ export class FavouritesPage {
     this.restaurantsService.restaurants().subscribe(
       data => {
 
-        let restaurants = data.restaurants;
+        let restaurantsData = data;
 
-        for ( let restaurant of restaurants) {
+        for ( let restaurant of restaurantsData) {
 
           for ( let product of restaurant.products ) {
 
@@ -83,8 +83,8 @@ export class FavouritesPage {
 
         }
 
-        this.fondas = restaurants;
-        console.log( JSON.stringify(this.fondas) );
+        this.restaurants = restaurantsData;
+        console.log( JSON.stringify(this.restaurants) );
         loading.dismiss();
 
       },

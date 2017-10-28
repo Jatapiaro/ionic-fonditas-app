@@ -13,15 +13,15 @@ export class AuthenticationService {
 
   public authenticate( data : any ){
     return this.httpService.makePost('authenticate', data).map(
-      res=>{
-        return res.json();
+      res => {
+        return res.json().token;
       });
   }
 
   public register( data : any ){
     return this.httpService.makePost('register', data).map(
-      res=>{
-        return res.json();
+      res => {
+        return res.json().token;
       }
     );
   }

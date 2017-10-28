@@ -5,12 +5,15 @@ export class Cart {
   mainDish : any [] = [];
   desserts : any [] = [];
   drinks : any [] = [];
+  products : any [] = [];
   restaurantId : number;
   total : number;
   numberOfItems : number;
+  paypalId : string;
 
   constructor() {
     this.total = 0;
+    this.paypalId = "12390182331PHYX";
   }
 
   addItem( item : any ) {
@@ -89,6 +92,15 @@ export class Cart {
       }
     }
 
+  }
+
+  mergeAllProducts(){
+    this.products = [];
+    this.products = this.products.concat( this.starters );
+    this.products = this.products.concat( this.midDish );
+    this.products = this.products.concat( this.mainDish );
+    this.products = this.products.concat( this.desserts );
+    this.products = this.products.concat( this.drinks );
   }
 
 }

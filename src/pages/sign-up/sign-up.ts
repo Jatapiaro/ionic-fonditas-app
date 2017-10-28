@@ -130,7 +130,7 @@ export class SignUpPage {
         console.log(JSON.stringify(data));
         this.validEmailService.checkAvailability(JSON.stringify(data)).subscribe(
           data => {
-            if ( !data.available ){
+            if ( !data ){
 
               loading.dismiss();
               let alert = this.alertController.create({
@@ -153,7 +153,7 @@ export class SignUpPage {
 
                 this.authenticationService.register(JSON.stringify(jsonUser)).subscribe(
                   data => {
-                    localStorage.setItem('token', `Bearer ${data.token}`);
+                    localStorage.setItem('token', `Bearer ${data}`);
                     loading.dismiss();
                     this.navCtrl.push(TabsPage);
                   }
