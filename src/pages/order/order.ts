@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { Cart } from '../../app/models/Cart';
 
 /**
  * Generated class for the OrderPage page.
@@ -17,11 +18,12 @@ export class OrderPage {
 
   showCartButton : boolean = false;
   fonda : any;
-  total : number = 0;
+  cart : Cart;
+
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
     this.fonda = this.navParams.get('fonda');
-    console.log(this.fonda);
+    this.cart = new Cart();
   }
 
   ionViewDidLoad() {
@@ -29,16 +31,12 @@ export class OrderPage {
     console.log(this.fonda);
   }
 
-  addEntrieToCart(item : any, index : number) {
-    this.total += item.price;
-    this.fonda.dayMenu.starters[index].quantity++;
+  addItem(item : any) {
+    this.cart.addItem( item );
   }
 
-  deleteEntrieFromCart( item : any, index : number){
-    if ( this.fonda.dayMenu.starters[index].quantity > 0){
-      this.total -= item.price;
-      this.fonda.dayMenu.starters[index].quantity--;
-    }
+  removeItem( item : any){
+    this.cart.removeItem( item );
   }
 
 

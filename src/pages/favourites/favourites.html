@@ -23,35 +23,35 @@
         </button>
       </ion-fab>
       <ion-avatar item-start>
-        <img [src]="fonda.image">
+        <img [src]="fonda.photo_url">
       </ion-avatar>
       <h2>{{fonda.name}}</h2>
       <p>Atendida por: Fulano</p>
     </ion-item>
 
     <div style="position: relative">
-      <img [src]="fonda.image">
+      <img [src]="fonda.photo_url">
     </div>
 
     <ion-item>
-      <ion-icon color="subtle" large item-start name='icon-food'></ion-icon>
+      <ion-icon style="font-size: 25px;" color="subtle" large item-start name='icon-food'></ion-icon>
       <h2>Entradas</h2>
-      <p class="text-as-paragraph">{{ fonda.dayMenu.starters | listToText}}</p>
+      <p text-left class="text-as-paragraph">{{ fonda.dayMenu.starters | listToText }}</p>
     </ion-item>
     <ion-item>
       <ion-icon color="subtle" large item-start name='restaurant'></ion-icon>
       <h2>Plato Fuerte</h2>
-      <p class="text-as-paragraph">{{ fonda.dayMenu.mainDish | listToText}}</p>
+      <p text-left class="text-as-paragraph">{{ fonda.dayMenu.mainDish | listToText }}</p>
     </ion-item>
     <ion-item>
       <ion-icon color="subtle" large item-start name='ice-cream'></ion-icon>
       <h2>Postres</h2>
-      <p class="text-as-paragraph">{{ fonda.dayMenu.desserts | listToText}}</p>
+      <p text-left class="text-as-paragraph">{{ fonda.dayMenu.desserts | listToText }}</p>
     </ion-item>
     <ion-item>
       <ion-icon color="subtle" large item-start name='beer'></ion-icon>
       <h2>Bebidas</h2>
-      <p class="text-as-paragraph">{{ fonda.dayMenu.drinks | listToText}}</p>
+      <p text-left class="text-as-paragraph">{{ fonda.dayMenu.drinks | listToText }}</p>
     </ion-item>
 
     <ion-row no-padding>

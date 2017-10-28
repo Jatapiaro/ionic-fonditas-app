@@ -153,8 +153,7 @@ export class SignUpPage {
 
                 this.authenticationService.register(JSON.stringify(jsonUser)).subscribe(
                   data => {
-                    console.log(data.token);
-                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('token', `Bearer ${data.token}`);
                     loading.dismiss();
                     this.navCtrl.push(TabsPage);
                   }

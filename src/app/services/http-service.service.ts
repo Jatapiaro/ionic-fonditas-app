@@ -14,13 +14,21 @@ export class HttpService {
   private url = 'http://localhost:8000/api/';
   //private url = 'http://159.203.45.176/api/';
 
-  public makePost( endpoint : string, data : any, authenticated : boolean = false){
-    return this.http.post(`${this.url}${endpoint}`, data, { headers : this.getHeaders(authenticated) });
+  public makePost( endpoint : string, data : any, authenticated : boolean = false ) {
+    return this.http.post( `${this.url}${endpoint}`, data, { headers : this.getHeaders(authenticated) } );
+  }
+
+  public makeGet( endpoint : string, authenticated : boolean = false ) {
+    return this.http.get( `${this.url}${endpoint}`, { headers : this.getHeaders(authenticated) } );
   }
 
   private getHeaders(authenticated : boolean){
     let headers = new Headers();
-    headers.append('Content-Type', 'application/json');
+    headers.append( 'Content-Type', 'application/json' );
+    if ( authenticated ) {
+      let token = localStorage.getItem('token');
+      headers.append( 'Authorization', token );
+    }
     return headers;
   }
 

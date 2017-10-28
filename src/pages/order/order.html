@@ -16,7 +16,7 @@
 <ion-content padding>
 
   <!-- List for entries -->
-  <ion-list>
+  <ion-list *ngIf="fonda.dayMenu.starters.length > 0">
 
     <ion-list-header>
       <ion-icon name="icon-food"></ion-icon>
@@ -33,7 +33,6 @@
               <img src="assets/images/profile-placeholder.png">
             </ion-avatar>
             <h2>{{ item.name }}</h2>
-            <!--<p>$30 x 1 = $30</p>-->
             <p *ngIf="item.quantity == 0">${{ item.price }}</p>
             <p *ngIf="item.quantity > 0">${{ item.price }} x {{ item.quantity }}</p>
           </ion-item>
@@ -42,8 +41,8 @@
         <ion-col>
           <ion-item>
             <ion-row float-right>
-              <button (click)="deleteEntrieFromCart(item, i);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
-              <button (click)="addEntrieToCart(item, i);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -55,8 +54,48 @@
   </ion-list>
   <!-- End of list for entries -->
 
+
+  <!-- List for middle dish -->
+  <ion-list *ngIf="fonda.dayMenu.midDish.length > 0">
+
+    <ion-list-header>
+      <ion-icon name="egg"></ion-icon>
+      Intermedios
+    </ion-list-header>
+
+    <ion-card>
+
+      <ion-row *ngFor="let item of fonda.dayMenu.midDish; let i = index;">
+
+        <ion-col>
+          <ion-item>
+            <ion-avatar item-start>
+              <img src="assets/images/profile-placeholder.png">
+            </ion-avatar>
+            <h2>{{ item.name }}</h2>
+            <p *ngIf="item.quantity == 0">${{ item.price }}</p>
+            <p *ngIf="item.quantity > 0">${{ item.price }} x {{ item.quantity }}</p>
+          </ion-item>
+        </ion-col>
+
+        <ion-col>
+          <ion-item>
+            <ion-row float-right>
+              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+            </ion-row>
+          </ion-item>
+        </ion-col>
+
+      </ion-row>
+
+    </ion-card>
+
+  </ion-list>
+  <!-- End of list for middle dish -->
+
   <!-- List for main dish -->
-  <ion-list>
+  <ion-list *ngIf="fonda.dayMenu.mainDish.length > 0">
 
     <ion-list-header>
       <ion-icon name="restaurant"></ion-icon>
@@ -73,16 +112,16 @@
               <img src="assets/images/profile-placeholder.png">
             </ion-avatar>
             <h2>{{ item.name }}</h2>
-            <!--<p>$30 x 1 = $30</p>-->
-            <p>$30</p>
+            <p *ngIf="item.quantity == 0">${{ item.price }}</p>
+            <p *ngIf="item.quantity > 0">${{ item.price }} x {{ item.quantity }}</p>
           </ion-item>
         </ion-col>
 
         <ion-col>
           <ion-item>
             <ion-row float-right>
-              <button color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
-              <button mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -96,7 +135,7 @@
   <!-- End of list for main dish -->
 
   <!-- List for desserts -->
-  <ion-list>
+  <ion-list *ngIf="fonda.dayMenu.desserts.length > 0">
 
     <ion-list-header>
       <ion-icon name="ice-cream"></ion-icon>
@@ -113,16 +152,16 @@
               <img src="assets/images/profile-placeholder.png">
             </ion-avatar>
             <h2>{{ item.name }}</h2>
-            <!--<p>$30 x 1 = $30</p>-->
-            <p>$30</p>
+            <p *ngIf="item.quantity == 0">${{ item.price }}</p>
+            <p *ngIf="item.quantity > 0">${{ item.price }} x {{ item.quantity }}</p>
           </ion-item>
         </ion-col>
 
         <ion-col>
           <ion-item>
             <ion-row float-right>
-              <button color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
-              <button mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -135,7 +174,7 @@
   <!-- End of list for desserts -->
 
   <!-- List for drinks -->
-  <ion-list>
+  <ion-list *ngIf="fonda.dayMenu.drinks.length > 0">
 
     <ion-list-header>
       <ion-icon name="beer"></ion-icon>
@@ -152,16 +191,17 @@
               <img src="assets/images/profile-placeholder.png">
             </ion-avatar>
             <h2>{{ item.name }}</h2>
-            <!--<p>$30 x 1 = $30</p>-->
-            <p>$30</p>
+            <p *ngIf="item.quantity == 0">${{ item.price }}</p>
+            <p *ngIf="item.quantity > 0">${{ item.price }} x {{ item.quantity }}</p>
+
           </ion-item>
         </ion-col>
 
         <ion-col>
           <ion-item>
             <ion-row float-right>
-              <button color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
-              <button mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -175,9 +215,9 @@
 
 </ion-content>
 
-<ion-footer *ngIf="total > 0">
+<ion-footer *ngIf="cart.total > 0">
   <button ion-button icon-end full>
-    Total: ${{ total }} - Ver el carrito
+    Total: {{ cart.total | currency:'MXN':true:'1.2-2' }} - Ver el carrito
     <ion-icon name="cart"></ion-icon>
   </button>
 </ion-footer>
