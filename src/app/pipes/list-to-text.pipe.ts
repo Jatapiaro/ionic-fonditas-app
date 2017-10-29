@@ -21,12 +21,13 @@ export class LisToTextPipe implements PipeTransform {
     let text = ``;
 
     for ( var i = 0; i<value.length; i++ ){
+      let item = (value[i].sold_out)? value[i].name.strike() : value[i].name;
       if ( i == value.length-1){
-        text+=`${this.capitalize(value[i].name.toLowerCase())} `;
+        text+=`${item}`;
       }else if ( i == value.length-2){
-        text+=`${this.capitalize(value[i].name.toLowerCase())} y `;
+        text+=`${item} y `;
       }else{
-        text+=`${this.capitalize(value[i].name.toLowerCase())}, `;
+        text+=`${item}, `;
       }
     }
     return text;

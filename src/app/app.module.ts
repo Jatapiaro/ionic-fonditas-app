@@ -14,13 +14,14 @@ import { SplashScreen } from '@ionic-native/splash-screen';
 
 ///////////// Services /////////////
 /*
-* Each time you create a new page, add it on the providers Array
+* Each time you create a new service, add it on the providers Array
 */
 import { HttpService } from '../app/services/http-service.service';
 import { AuthenticationService } from '../app/services/authentication.service';
 import { ValidEmailService } from '../app/services/valid-email.service';
 import { ImagesService } from '../app/services/images.service';
-
+import { RestaurantsService } from '../app/services/restaurants.service';
+import { OrdersService } from '../app/services/orders.service';
 
 ///////////// Registration Pages /////////////
 /*
@@ -44,12 +45,14 @@ import { FavouritesPage } from  '../pages/favourites/favourites';
 * and also on the entryComponents array
 */
 import { OrderPage } from '../pages/order/order';
+import { ConfirmOrderPage } from '../pages/confirm-order/confirm-order';
 
 ///////////// Native Plugins /////////////
 /*
 * Each time you add a new native plugin, add it on the providers Array
 */
 import { Camera } from '@ionic-native/camera';
+import { DatePicker } from '@ionic-native/date-picker';
 
 
 ///////////// Native Plugins /////////////
@@ -66,11 +69,12 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     ContactPage,
     HomePage,
     TabsPage,
-    OrderPage,
     //Pages
     RegistrationPage,
     SignUpPage,
     FavouritesPage,
+    OrderPage,
+    ConfirmOrderPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -93,6 +97,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     SignUpPage,
     FavouritesPage,
     OrderPage,
+    ConfirmOrderPage,
   ],
   providers: [
     StatusBar,
@@ -100,7 +105,10 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     HttpService,
     AuthenticationService,
     ValidEmailService,
+    RestaurantsService,
+    OrdersService,
     Camera,
+    DatePicker,
     ImagesService,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]

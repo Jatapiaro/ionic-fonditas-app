@@ -14,11 +14,11 @@ export class ValidEmailService {
 
   public checkAvailability(data : any){
     return this.httpService.makePost('checkAvailability', data).map(
-      res=>{
-        return res.json();
+      res => {
+        return res.json().available;
       },
-      error=>{
-        console.log(error);
+      error => {
+        console.log(error.json());
       }
     );
   }

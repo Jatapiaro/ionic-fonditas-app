@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { Cart } from '../../app/models/Cart';
+import { OrdersService } from '../../app/services/orders.service';
+import { ConfirmOrderPage } from '../confirm-order/confirm-order';
 
 /**
  * Generated class for the OrderPage page.
@@ -16,29 +19,47 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 export class OrderPage {
 
   showCartButton : boolean = false;
-  fonda : any;
-  total : number = 0;
+  restaurant : any;
+  cart : Cart;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
-    this.fonda = this.navParams.get('fonda');
-    console.log(this.fonda);
+
+  constructor(public navCtrl: NavController,
+    public navParams: NavParams,
+    private orderService : OrdersService ) {
+    this.restaurant = this.navParams.get('restaurant');
+    this.cart = new Cart();
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad OrderPage');
-    console.log(this.fonda);
+    console.log(this.restaurant);
   }
 
-  addEntrieToCart(item : any, index : number) {
-    this.total += item.price;
-    this.fonda.dayMenu.starters[index].quantity++;
+
+  addItem(item : any) {
+    this.cart.addItem( item );
   }
 
-  deleteEntrieFromCart( item : any, index : number){
-    if ( this.fonda.dayMenu.starters[index].quantity > 0){
-      this.total -= item.price;
-      this.fonda.dayMenu.starters[index].quantity--;
+  removeItem( item : any) {
+    this.cart.removeItem( item );
+  }
+
+  order() {
+    /*this.cart.restaurantId = this.restaurant.id;
+    this.cart.mergeAllProducts();
+    let order = {
+      order : this.cart
     }
+    console.log(JSON.stringify(order));
+    this.orderService.order(JSON.stringify(order)).subscribe(
+      data => {
+        console.log(data);
+      },
+      error => {
+        console.log(error);
+      }
+    );*/
+    this.navCtrl.push( ConfirmOrderPage, { restaurant: this.restaurant, order: this.cart }  );
   }
 
 

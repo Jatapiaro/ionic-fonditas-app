@@ -12,16 +12,23 @@ export class AuthenticationService {
   constructor( private httpService : HttpService) { }
 
   public authenticate( data : any ){
-    return this.httpService.makePost('authenticate', data).map(
-      res=>{
-        return res.json();
-      });
+    return this.httpService.makePost('authenticate', data, false).map(
+      res => {
+        return res.json().token;
+      },
+      error => {
+        return error.json();
+      }
+    );
   }
 
   public register( data : any ){
     return this.httpService.makePost('register', data).map(
-      res=>{
-        return res.json();
+      res => {
+        return res.json().token;
+      },
+      error => {
+        return error.json();
       }
     );
   }

@@ -92,7 +92,7 @@ export class SignUpPage {
     }
 
     if ( this.user.photo_dummy === 'assets/images/profile-placeholder.png' ) {
-      errors.push('Debes poner tu foto de perfil');
+      //errors.push('Debes poner tu foto de perfil');
     }
 
     if ( errors.length == 0 ){
@@ -130,7 +130,7 @@ export class SignUpPage {
         console.log(JSON.stringify(data));
         this.validEmailService.checkAvailability(JSON.stringify(data)).subscribe(
           data => {
-            if ( !data.available ){
+            if ( !data ){
 
               loading.dismiss();
               let alert = this.alertController.create({
@@ -142,8 +142,8 @@ export class SignUpPage {
 
             }else{
 
-              this.imagesService.upload(this.user.photo_dummy).then( (url) => {
-                this.user.photoBase64 = url;
+              //this.imagesService.upload(this.user.photo_dummy).then( (url) => {
+              //  this.user.photoBase64 = url;
 
                 var jsonUser = {
                   user : this.user
@@ -153,14 +153,17 @@ export class SignUpPage {
 
                 this.authenticationService.register(JSON.stringify(jsonUser)).subscribe(
                   data => {
-                    console.log(data.token);
-                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('token', `Bearer ${data}`);
                     loading.dismiss();
                     this.navCtrl.push(TabsPage);
+                  },
+                  error => {
+                    loading.dismiss();
+                    console.log(JSON.stringify(error));
                   }
                 );
 
-              });
+              //});
 
             }
           },
