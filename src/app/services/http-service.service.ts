@@ -11,8 +11,8 @@ export class HttpService {
   /*
   * Until we have a server, this will be the URL
   */
-  private url = 'http://localhost:8000/api/';
-  //private url = 'http://159.203.45.176/api/';
+  //private url = 'http://localhost:8000/api/';
+  private url = 'http://159.203.184.56/api/';
 
   public makePost( endpoint : string, data : any, authenticated : boolean = false ) {
     return this.http.post( `${this.url}${endpoint}`, data, { headers : this.getHeaders(authenticated) } );
@@ -24,11 +24,12 @@ export class HttpService {
 
   private getHeaders(authenticated : boolean){
     let headers = new Headers();
+    let token = localStorage.getItem('token');
     headers.append( 'Content-Type', 'application/json' );
     if ( authenticated ) {
-      let token = localStorage.getItem('token');
-      headers.append( 'Authorization', token );
+      headers.append( 'Authorization', token);
     }
+    console.log(JSON.stringify(headers));
     return headers;
   }
 

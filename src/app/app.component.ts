@@ -23,12 +23,12 @@ export class MyApp {
       statusBar.styleDefault();
       splashScreen.hide();
 
-      var firebaseConfig = {
-        apiKey: "AIzaSyD0eWp-sCmpnLvEQl0EGMRh8R4NqQT0UzI",
-        authDomain: "fonditas-26794.firebaseapp.com",
-        databaseURL: "https://fonditas-26794.firebaseio.com",
-        storageBucket: "fonditas-26794.appspot.com",
-        messagingSenderId: "706839893696"
+      const firebaseConfig = {
+        apiKey: "AIzaSyDRaAIVbKPyXaSMQjtnSBYo9DhYIdp7_OM",
+        authDomain: "fonditas-2.firebaseapp.com",
+        databaseURL: "https://fonditas-2.firebaseio.com",
+        storageBucket: "fonditas-2.appspot.com",
+        messagingSenderId: "fonditas-2.appspot.com"
       };
 
       firebase.initializeApp(firebaseConfig);

@@ -18,7 +18,7 @@ export class ValidEmailService {
         return res.json().available;
       },
       error => {
-        console.log(error);
+        console.log(error.json());
       }
     );
   }

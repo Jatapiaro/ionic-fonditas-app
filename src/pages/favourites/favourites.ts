@@ -31,7 +31,6 @@ export class FavouritesPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad FavouritesPage');
-    console.log(this.restaurants);
   }
 
   ionViewWillEnter() {
@@ -84,18 +83,18 @@ export class FavouritesPage {
         }
 
         this.restaurants = restaurantsData;
-        console.log( JSON.stringify(this.restaurants) );
         loading.dismiss();
 
       },
       error => {
+        console.log(error);
         loading.dismiss();
       }
     );
   }
 
-  goToOrder(fonda : any) {
-    this.navCtrl.push( OrderPage, { fonda: fonda } );
+  goToOrder(restaurant : any) {
+    this.navCtrl.push( OrderPage, { restaurant: restaurant } );
   }
 
 }

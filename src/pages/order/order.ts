@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { Cart } from '../../app/models/Cart';
 import { OrdersService } from '../../app/services/orders.service';
+import { ConfirmOrderPage } from '../confirm-order/confirm-order';
 
 /**
  * Generated class for the OrderPage page.
@@ -25,7 +26,7 @@ export class OrderPage {
   constructor(public navCtrl: NavController,
     public navParams: NavParams,
     private orderService : OrdersService ) {
-    this.restaurant = this.navParams.get('fonda');
+    this.restaurant = this.navParams.get('restaurant');
     this.cart = new Cart();
   }
 
@@ -44,7 +45,7 @@ export class OrderPage {
   }
 
   order() {
-    this.cart.restaurantId = this.restaurant.id;
+    /*this.cart.restaurantId = this.restaurant.id;
     this.cart.mergeAllProducts();
     let order = {
       order : this.cart
@@ -57,7 +58,8 @@ export class OrderPage {
       error => {
         console.log(error);
       }
-    );
+    );*/
+    this.navCtrl.push( ConfirmOrderPage, { restaurant: this.restaurant, order: this.cart }  );
   }
 
 

@@ -10,10 +10,12 @@ export class Cart {
   total : number;
   numberOfItems : number;
   paypalId : string;
+  hourOfArrive : Date;
 
   constructor() {
     this.total = 0;
     this.paypalId = "12390182331PHYX";
+    this.hourOfArrive = null;
   }
 
   addItem( item : any ) {

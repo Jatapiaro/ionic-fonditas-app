@@ -20,9 +20,7 @@ export class ImagesService {
     console.log("haciendo upload");
     return imageRef.putString(image, firebase.storage.StringFormat.DATA_URL).then((snapshot) => {
 
-      return imageRef.getDownloadURL().then((url)=>{
-        return url;
-      })
+      return snapshot.downloadURL;
 
     });
   }
