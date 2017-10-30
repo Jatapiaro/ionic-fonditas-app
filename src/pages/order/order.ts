@@ -46,6 +46,7 @@ export class OrderPage {
 
   order() {
     /*this.cart.restaurantId = this.restaurant.id;
+    this.cart.hourOfArrive = new Date();
     this.cart.mergeAllProducts();
     let order = {
       order : this.cart

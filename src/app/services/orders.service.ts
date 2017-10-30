@@ -18,7 +18,7 @@ export class OrdersService {
       },
       error => {
         localStorage.setItem( 'token', error.headers.get('Authorization') );
-        console.log(error);
+        return error.json();
       }
     );
   }
