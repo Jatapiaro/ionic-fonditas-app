@@ -46,6 +46,7 @@ import { FavouritesPage } from  '../pages/favourites/favourites';
 */
 import { OrderPage } from '../pages/order/order';
 import { ConfirmOrderPage } from '../pages/confirm-order/confirm-order';
+import { PurchaseConfirmationPage } from '../pages/purchase-confirmation/purchase-confirmation';
 
 ///////////// Native Plugins /////////////
 /*
@@ -53,6 +54,7 @@ import { ConfirmOrderPage } from '../pages/confirm-order/confirm-order';
 */
 import { Camera } from '@ionic-native/camera';
 import { DatePicker } from '@ionic-native/date-picker';
+import { PayPal } from '@ionic-native/paypal';
 
 
 ///////////// Native Plugins /////////////
@@ -75,6 +77,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     FavouritesPage,
     OrderPage,
     ConfirmOrderPage,
+    PurchaseConfirmationPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -98,6 +101,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     FavouritesPage,
     OrderPage,
     ConfirmOrderPage,
+    PurchaseConfirmationPage,
   ],
   providers: [
     StatusBar,
@@ -110,6 +114,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     Camera,
     DatePicker,
     ImagesService,
+    PayPal,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]
 })
