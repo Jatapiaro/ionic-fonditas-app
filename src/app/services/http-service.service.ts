@@ -29,7 +29,6 @@ export class HttpService {
     if ( authenticated ) {
       headers.append( 'Authorization', token);
     }
-    console.log(JSON.stringify(headers));
     return headers;
   }
 

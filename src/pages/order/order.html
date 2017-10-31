@@ -47,22 +47,24 @@
 
       <ion-row *ngFor="let item of restaurant.dayMenu.starters; let i = index;">
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
               <img src="assets/images/profile-placeholder.png">
             </ion-avatar>
-            <h2>{{ item.name }}</h2>
+            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
             <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
             <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
           </ion-item>
         </ion-col>
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-row float-right>
-              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
-              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
+              <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -87,22 +89,24 @@
 
       <ion-row *ngFor="let item of restaurant.dayMenu.midDish; let i = index;">
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
               <img src="assets/images/profile-placeholder.png">
             </ion-avatar>
-            <h2>{{ item.name }}</h2>
+            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
             <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
             <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
           </ion-item>
         </ion-col>
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-row float-right>
-              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
-              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
+              <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -126,22 +130,24 @@
 
       <ion-row *ngFor="let item of restaurant.dayMenu.mainDish">
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
               <img src="assets/images/profile-placeholder.png">
             </ion-avatar>
-            <h2>{{ item.name }}</h2>
+            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
             <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
             <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
           </ion-item>
         </ion-col>
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-row float-right>
-              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
-              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
+              <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -166,22 +172,24 @@
 
       <ion-row *ngFor="let item of restaurant.dayMenu.desserts">
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
               <img src="assets/images/profile-placeholder.png">
             </ion-avatar>
-            <h2>{{ item.name }}</h2>
+            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
             <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
             <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
           </ion-item>
         </ion-col>
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-row float-right>
-              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
-              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
+              <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -205,23 +213,24 @@
 
       <ion-row *ngFor="let item of restaurant.dayMenu.drinks">
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
               <img src="assets/images/profile-placeholder.png">
             </ion-avatar>
-            <h2>{{ item.name }}</h2>
+            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
             <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }} </p>
             <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
-
           </ion-item>
         </ion-col>
 
-        <ion-col>
+        <ion-col col-12>
           <ion-item>
             <ion-row float-right>
-              <button (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
-              <button (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
+              <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
+              <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
+              <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
             </ion-row>
           </ion-item>
         </ion-col>

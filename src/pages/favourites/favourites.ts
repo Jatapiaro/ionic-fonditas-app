@@ -55,6 +55,9 @@ export class FavouritesPage {
 
           for ( let product of restaurant.products ) {
 
+            product['removeButtonStyle'] = false;
+            product['addButtonStyle'] = false;
+
             switch( product.category ) {
               case 'Entradas': {
                 restaurant.dayMenu.starters.push(product);
