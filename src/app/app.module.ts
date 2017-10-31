@@ -22,6 +22,7 @@ import { ValidEmailService } from '../app/services/valid-email.service';
 import { ImagesService } from '../app/services/images.service';
 import { RestaurantsService } from '../app/services/restaurants.service';
 import { OrdersService } from '../app/services/orders.service';
+import { UserService } from '../app/services/user.service';
 
 ///////////// Registration Pages /////////////
 /*
@@ -47,6 +48,13 @@ import { FavouritesPage } from  '../pages/favourites/favourites';
 import { OrderPage } from '../pages/order/order';
 import { ConfirmOrderPage } from '../pages/confirm-order/confirm-order';
 import { PurchaseConfirmationPage } from '../pages/purchase-confirmation/purchase-confirmation';
+
+///////////// User Pages /////////////
+/*
+* Each time you create a new page, add it on the declarations array
+* and also on the entryComponents array
+*/
+import { OrdersPage } from '../pages/orders/orders';
 
 ///////////// Native Plugins /////////////
 /*
@@ -77,6 +85,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     FavouritesPage,
     OrderPage,
     ConfirmOrderPage,
+    OrdersPage,
     PurchaseConfirmationPage,
     //Pipes,
     LisToTextPipe,
@@ -102,6 +111,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     OrderPage,
     ConfirmOrderPage,
     PurchaseConfirmationPage,
+    OrdersPage,
   ],
   providers: [
     StatusBar,
@@ -115,6 +125,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     DatePicker,
     ImagesService,
     PayPal,
+    UserService,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]
 })

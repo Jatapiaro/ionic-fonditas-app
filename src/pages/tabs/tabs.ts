@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { AboutPage } from '../about/about';
 import { ContactPage } from '../contact/contact';
 import { FavouritesPage } from '../favourites/favourites';
+import { OrdersPage } from '../orders/orders';
 
 @Component({
   templateUrl: 'tabs.html'
@@ -10,7 +11,7 @@ import { FavouritesPage } from '../favourites/favourites';
 export class TabsPage {
 
   tab1Root = FavouritesPage;
-  tab2Root = AboutPage;
+  tab2Root = OrdersPage;
   tab3Root = ContactPage;
 
   constructor() {

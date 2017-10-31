@@ -37,11 +37,19 @@ export class OrderPage {
 
 
   addItem(item : any) {
+    item.addButtonStyle = !item.addButtonStyle;
     this.cart.addItem( item );
+    setTimeout(() => {
+      item.addButtonStyle = !item.addButtonStyle;
+    }, 150);
   }
 
   removeItem( item : any) {
+    item.removeButtonStyle = !item.removeButtonStyle;
     this.cart.removeItem( item );
+    setTimeout(() => {
+      item.removeButtonStyle = !item.removeButtonStyle;
+    }, 150);
   }
 
   order() {
