@@ -48,6 +48,9 @@ export class OrdersPage {
     loading.present();
     this.userService.orders().subscribe(
       data => {
+        this.orders = [];
+        this.comingOrders = [];
+        this.pastOrders = [];
         data.reverse();
         for ( let o of data ) {
           o.created_at = this.getDateInFormat(o.created_at);
