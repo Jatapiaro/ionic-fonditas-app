@@ -23,7 +23,7 @@ import { ImagesService } from '../../app/services/images.service';
 })
 export class SignUpPage {
 
-  public user : User;
+  public user : User = new User();
   public passwordConfirmation : string = '';
 
 
@@ -35,7 +35,7 @@ export class SignUpPage {
     private authenticationService : AuthenticationService,
     private camera : Camera,
     private imagesService : ImagesService) {
-      this.user = new User();
+
   }
 
 
@@ -43,8 +43,12 @@ export class SignUpPage {
     console.log('ionViewDidLoad SignUpPage');
   }
 
+  ionViewWillEnter() {
+    this.user = new User();
+  }
 
-  public changePhoto(){
+
+  public changePhoto() {
 
     const cameraOptions: CameraOptions = {
       quality: 50,
@@ -61,11 +65,11 @@ export class SignUpPage {
 
   }
 
-  public register(){
+  public register() {
     this.userDataValidation();
   }
 
-  public userDataValidation(){
+  public userDataValidation() {
 
     var errors = [];
 
@@ -92,7 +96,7 @@ export class SignUpPage {
     }
 
     if ( this.user.photo_dummy === 'assets/images/profile-placeholder.png' ) {
-      //errors.push('Debes poner tu foto de perfil');
+      errors.push('Debes poner tu foto de perfil');
     }
 
     if ( errors.length == 0 ){
@@ -142,9 +146,9 @@ export class SignUpPage {
 
             }else{
 
-              //this.imagesService.upload(this.user.photo_dummy).then( (url) => {
-              //  this.user.photoBase64 = url;
-
+              this.imagesService.upload(this.user.photo_dummy).then( (url) => {
+                this.user.photoBase64 = url;
+                this.user.photo_dummy = '';
                 var jsonUser = {
                   user : this.user
                 }
@@ -163,7 +167,7 @@ export class SignUpPage {
                   }
                 );
 
-              //});
+              });
 
             }
           },
@@ -195,7 +199,7 @@ export class SignUpPage {
 
   }
 
-  private trimUserData(){
+  private trimUserData() {
     this.user.name = this.user.name.trim();
     this.user.last_name = this.user.last_name.trim();
     this.user.email = this.user.email.trim();

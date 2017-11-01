@@ -11,7 +11,7 @@
 
   <ion-row class="account-form">
     <ion-col col-12 text-center>
-      <img [src]="user.photo_dummy" class="thumbnail-circular">
+      <img (click)="changePhoto();" [src]="user.photo_dummy" class="thumbnail-circular">
     </ion-col>
     <ion-col col-12>
       <ion-list inset>
@@ -27,7 +27,7 @@
 
         <ion-item class="texto">
           <ion-label><ion-icon name="mail"></ion-icon></ion-label>
-          <ion-input [(ngModel)]="user.email" placeholder="Correo electrónico" type="text"></ion-input>
+          <ion-input [(ngModel)]="user.email" placeholder="Correo electrónico" type="text" autocapitalize="none"></ion-input>
         </ion-item>
 
         <ion-item class="texto">
