@@ -54,10 +54,12 @@ export class OrdersPage {
         this.pastOrders = [];
         data.reverse();
         for ( let o of data ) {
-          o.created_at = this.getDateInFormat(o.created_at);
+          o.created_at = this.getDateInFormat( o.created_at );
           if ( this.isAComingOrder( o.hour_of_arrive ) ) {
+            o.hour_of_arrive = this.getHourInFormat( o.hour_of_arrive );
             this.comingOrders.push(o);
           } else {
+            o.hour_of_arrive = this.getHourInFormat( o.hour_of_arrive );
             this.pastOrders.push(o);
           }
         }
@@ -73,6 +75,11 @@ export class OrdersPage {
 
   public isAComingOrder(date : any){
     return moment(date).utc().utcOffset('-1200').isAfter(moment().utc().utcOffset('-1200'));
+  }
+
+  public getHourInFormat( date : string ) {
+    let momentDate = moment(date).utc().utcOffset('-1200').locale('es-MX').calendar();
+    return momentDate;
   }
 
   public getDateInFormat(date : string) {
