@@ -48,6 +48,7 @@ import { FavouritesPage } from  '../pages/favourites/favourites';
 import { OrderPage } from '../pages/order/order';
 import { ConfirmOrderPage } from '../pages/confirm-order/confirm-order';
 import { PurchaseConfirmationPage } from '../pages/purchase-confirmation/purchase-confirmation';
+import { ProductInfoPage } from '../pages/product-info/product-info';
 
 ///////////// User Pages /////////////
 /*
@@ -87,6 +88,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     ConfirmOrderPage,
     OrdersPage,
     PurchaseConfirmationPage,
+    ProductInfoPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -112,6 +114,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     ConfirmOrderPage,
     PurchaseConfirmationPage,
     OrdersPage,
+    ProductInfoPage,
   ],
   providers: [
     StatusBar,

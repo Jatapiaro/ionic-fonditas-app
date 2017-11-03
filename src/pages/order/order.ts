@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { IonicPage, NavController, NavParams, ModalController } from 'ionic-angular';
 import { Cart } from '../../app/models/Cart';
 import { OrdersService } from '../../app/services/orders.service';
 import { ConfirmOrderPage } from '../confirm-order/confirm-order';
+import { ProductInfoPage } from '../product-info/product-info';
 
 /**
  * Generated class for the OrderPage page.
@@ -25,7 +26,8 @@ export class OrderPage {
 
   constructor(public navCtrl: NavController,
     public navParams: NavParams,
-    private orderService : OrdersService ) {
+    private orderService : OrdersService,
+    public modalCtrl: ModalController ) {
     this.restaurant = this.navParams.get('restaurant');
     this.cart = new Cart();
   }
@@ -70,6 +72,13 @@ export class OrderPage {
     );*/
     this.navCtrl.push( ConfirmOrderPage, { restaurant: this.restaurant, order: this.cart }  );
   }
+
+  showItemInfo( item : any ) {
+    let profileModal = this.modalCtrl.create(
+      ProductInfoPage, { product : item } );
+    profileModal.present();
+  }
+
 
 
 
