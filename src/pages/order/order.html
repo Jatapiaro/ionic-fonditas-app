@@ -22,10 +22,14 @@
         </button>
       </ion-fab>
       <ion-avatar item-start>
-        <img [src]="restaurant.photo_url">
+        <img [src]="restaurant.user.photo_url">
       </ion-avatar>
       <h2>{{restaurant.name}}</h2>
-      <p>Atendida por: Fulano</p>
+      <ion-row>
+        <ion-col col-9>
+          <p text-wrap>Atendida por: {{ restaurant.user.name }} {{ restaurant.user.last_name }} </p>
+        </ion-col>
+      </ion-row>
     </ion-item>
     <div style="position: relative">
       <img [src]="restaurant.photo_url">
@@ -50,21 +54,30 @@
         <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" (click)="showItemInfo(item);" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" (click)="showItemInfo(item);" [src]="item.photo_url">
             </ion-avatar>
-            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
-            <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
-            <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            <div *ngIf="!item.sold_out">
+              <h2 (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+              <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
           </ion-item>
         </ion-col>
 
         <ion-col col-12>
           <ion-item>
-            <ion-row float-right>
+            <ion-row *ngIf="!item.sold_out" float-right>
               <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
               <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
               <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
               <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
+            </ion-row>
+            <ion-row *ngIf="item.sold_out" float-right>
+              <h2 style="color:red;">Agotado</h2>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -92,21 +105,30 @@
         <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" (click)="showItemInfo(item);" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" (click)="showItemInfo(item);" [src]="item.photo_url">
             </ion-avatar>
-            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
-            <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
-            <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            <div *ngIf="!item.sold_out">
+              <h2 (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+              <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
           </ion-item>
         </ion-col>
 
         <ion-col col-12>
           <ion-item>
-            <ion-row float-right>
+            <ion-row *ngIf="!item.sold_out" float-right>
               <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
               <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
               <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
               <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
+            </ion-row>
+            <ion-row *ngIf="item.sold_out" float-right>
+              <h2 style="color:red;">Agotado</h2>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -133,21 +155,30 @@
         <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" (click)="showItemInfo(item);" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" (click)="showItemInfo(item);" [src]="item.photo_url">
             </ion-avatar>
-            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
-            <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
-            <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            <div *ngIf="!item.sold_out">
+              <h2 (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+              <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
           </ion-item>
         </ion-col>
 
         <ion-col col-12>
           <ion-item>
-            <ion-row float-right>
+            <ion-row *ngIf="!item.sold_out" float-right>
               <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
               <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
               <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
               <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
+            </ion-row>
+            <ion-row *ngIf="item.sold_out" float-right>
+              <h2 style="color:red;">Agotado</h2>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -175,21 +206,30 @@
         <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" (click)="showItemInfo(item);" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" (click)="showItemInfo(item);" [src]="item.photo_url">
             </ion-avatar>
-            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
-            <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
-            <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            <div *ngIf="!item.sold_out">
+              <h2 (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+              <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
           </ion-item>
         </ion-col>
 
         <ion-col col-12>
           <ion-item>
-            <ion-row float-right>
+            <ion-row *ngIf="!item.sold_out" float-right>
               <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
               <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
               <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
               <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
+            </ion-row>
+            <ion-row *ngIf="item.sold_out" float-right>
+              <h2 style="color:red;">Agotado</h2>
             </ion-row>
           </ion-item>
         </ion-col>
@@ -216,21 +256,30 @@
         <ion-col col-12>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" (click)="showItemInfo(item);" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" (click)="showItemInfo(item);" [src]="item.photo_url">
             </ion-avatar>
-            <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
-            <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }} </p>
-            <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            <div *ngIf="!item.sold_out">
+              <h2 (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p *ngIf="item.quantity == 0">{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+              <p *ngIf="item.quantity > 0">{{ item.price | currency:'MXN':true:'1.2-2' }} x {{ item.quantity }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" (click)="showItemInfo(item);" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
           </ion-item>
         </ion-col>
 
         <ion-col col-12>
           <ion-item>
-            <ion-row float-right>
+            <ion-row *ngIf="!item.sold_out" float-right>
               <button *ngIf="!item.removeButtonStyle" (click)="removeItem(item);" color="danger" mini ion-fab><ion-icon name="remove"></ion-icon></button>
               <button *ngIf="item.removeButtonStyle" color="light" mini ion-fab><ion-icon color="danger" name="remove"></ion-icon></button>
               <button *ngIf="!item.addButtonStyle" (click)="addItem(item);" mini ion-fab><ion-icon name="add"></ion-icon></button>
               <button *ngIf="item.addButtonStyle" color="light" mini ion-fab><ion-icon color="primary" name="add"></ion-icon></button>
+            </ion-row>
+            <ion-row *ngIf="item.sold_out" float-right>
+              <h2 style="color:red;">Agotado</h2>
             </ion-row>
           </ion-item>
         </ion-col>

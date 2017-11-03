@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { UserService } from '../../app/services/user.service';
 import * as moment from 'moment';
 import { LoadingController } from 'ionic-angular';
+import { OrderDetailsPage } from  '../order-details/order-details';
 
 /**
  * Generated class for the OrdersPage page.
@@ -53,10 +54,12 @@ export class OrdersPage {
         this.pastOrders = [];
         data.reverse();
         for ( let o of data ) {
-          o.created_at = this.getDateInFormat(o.created_at);
+          o.created_at = this.getDateInFormat( o.created_at );
           if ( this.isAComingOrder( o.hour_of_arrive ) ) {
+            o.hour_of_arrive = this.getHourInFormat( o.hour_of_arrive );
             this.comingOrders.push(o);
           } else {
+            o.hour_of_arrive = this.getHourInFormat( o.hour_of_arrive );
             this.pastOrders.push(o);
           }
         }
@@ -74,6 +77,11 @@ export class OrdersPage {
     return moment(date).utc().utcOffset('-1200').isAfter(moment().utc().utcOffset('-1200'));
   }
 
+  public getHourInFormat( date : string ) {
+    let momentDate = moment(date).utc().utcOffset('-1200').locale('es-MX').calendar();
+    return momentDate;
+  }
+
   public getDateInFormat(date : string) {
     let momentDate = moment(date).utc().utcOffset('-1200').locale('es-MX').format('LLLL');
     return momentDate;
@@ -82,6 +90,10 @@ export class OrdersPage {
   public switchShowedOrders() {
     this.orders = ( this.showingPastOrders )? this.comingOrders : this.pastOrders;
     this.showingPastOrders = !this.showingPastOrders;
+  }
+
+  public showDetails( order : any ) {
+    this.navCtrl.push( OrderDetailsPage, { order: order} );
   }
 
 }
