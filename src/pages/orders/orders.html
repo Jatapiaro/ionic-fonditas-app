@@ -96,14 +96,14 @@
 
       <ion-row no-padding>
         <ion-col col-6>
-          <button ion-button clear small color="primary" icon-start>
-            <ion-icon name='star'></ion-icon>
+          <button (click)="showDetails(order);" ion-button clear small color="primary" icon-start>
+            <ion-icon name='list'></ion-icon>
             Detalles
           </button>
         </ion-col>
         <ion-col col-6>
           <button ion-button clear small color="primary" icon-start>
-            <ion-icon name='navigate'></ion-icon>
+            <ion-icon name='trophy'></ion-icon>
             Calificar
           </button>
         </ion-col>
@@ -112,7 +112,7 @@
       <ion-row no-padding>
         <ion-col text-center col-12>
           <button ion-button outline block small color="primary" icon-start>
-            <ion-icon name='star'></ion-icon>
+            <ion-icon name='create'></ion-icon>
             Volver A Ordenar
           </button>
         </ion-col>

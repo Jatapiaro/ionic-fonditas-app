@@ -55,7 +55,11 @@ import { ProductInfoPage } from '../pages/product-info/product-info';
 * Each time you create a new page, add it on the declarations array
 * and also on the entryComponents array
 */
+//Take this as MyOrdersPage
 import { OrdersPage } from '../pages/orders/orders';
+//Take this as MyOrderDetailsPage
+import { OrderDetailsPage } from '../pages/order-details/order-details';
+
 
 ///////////// Native Plugins /////////////
 /*
@@ -89,6 +93,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     OrdersPage,
     PurchaseConfirmationPage,
     ProductInfoPage,
+    OrderDetailsPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -115,6 +120,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     PurchaseConfirmationPage,
     OrdersPage,
     ProductInfoPage,
+    OrderDetailsPage,
   ],
   providers: [
     StatusBar,

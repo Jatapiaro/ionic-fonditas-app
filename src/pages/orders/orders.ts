@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { UserService } from '../../app/services/user.service';
 import * as moment from 'moment';
 import { LoadingController } from 'ionic-angular';
+import { OrderDetailsPage } from  '../order-details/order-details';
 
 /**
  * Generated class for the OrdersPage page.
@@ -82,6 +83,10 @@ export class OrdersPage {
   public switchShowedOrders() {
     this.orders = ( this.showingPastOrders )? this.comingOrders : this.pastOrders;
     this.showingPastOrders = !this.showingPastOrders;
+  }
+
+  public showDetails( order : any ) {
+    this.navCtrl.push( OrderDetailsPage, { order: order} );
   }
 
 }
