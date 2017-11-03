@@ -78,7 +78,7 @@ export class OrdersPage {
   }
 
   public getHourInFormat( date : string ) {
-    let momentDate = moment(date).utc().utcOffset('-1200').locale('es-MX').calendar();
+    let momentDate = moment(date).locale('es-MX').calendar();
     return momentDate;
   }
 
