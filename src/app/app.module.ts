@@ -23,6 +23,7 @@ import { ImagesService } from '../app/services/images.service';
 import { RestaurantsService } from '../app/services/restaurants.service';
 import { OrdersService } from '../app/services/orders.service';
 import { UserService } from '../app/services/user.service';
+import { LocationService } from '../app/services/location.service';
 
 ///////////// Registration Pages /////////////
 /*
@@ -31,6 +32,7 @@ import { UserService } from '../app/services/user.service';
 */
 import { RegistrationPage } from '../pages/registration/registration';
 import { SignUpPage } from '../pages/sign-up/sign-up';
+import { SelectLocationPage } from '../pages/select-location/select-location';
 
 
 ///////////// Favourites Pages /////////////
@@ -68,7 +70,7 @@ import { OrderDetailsPage } from '../pages/order-details/order-details';
 import { Camera } from '@ionic-native/camera';
 import { DatePicker } from '@ionic-native/date-picker';
 import { PayPal } from '@ionic-native/paypal';
-
+import { Geolocation } from '@ionic-native/geolocation'
 
 ///////////// Native Plugins /////////////
 /*
@@ -94,6 +96,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     PurchaseConfirmationPage,
     ProductInfoPage,
     OrderDetailsPage,
+    SelectLocationPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -121,6 +124,7 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     OrdersPage,
     ProductInfoPage,
     OrderDetailsPage,
+    SelectLocationPage,
   ],
   providers: [
     StatusBar,
@@ -134,7 +138,9 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     DatePicker,
     ImagesService,
     PayPal,
+    Geolocation,
     UserService,
+    LocationService,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]
 })
