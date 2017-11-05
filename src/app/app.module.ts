@@ -79,6 +79,9 @@ import { Geolocation } from '@ionic-native/geolocation'
 */
 import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
 
+///////////// Maps /////////////
+import { AgmCoreModule } from '@agm/core';
+
 @NgModule({
   declarations: [
     MyApp,
@@ -106,6 +109,11 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     IonicModule.forRoot(MyApp,{
       backButtonText: 'Regresar',
       tabsHideOnSubPages: true,
+    }),
+    //Maps
+    AgmCoreModule.forRoot({
+      apiKey: 'AIzaSyC8BlCTDf-VeD4R_8GlTTuwKBIQ9HaUhl4',
+      libraries: ['places']
     }),
   ],
   bootstrap: [IonicApp],

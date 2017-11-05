@@ -79,7 +79,6 @@
     <allow-navigation href="http://192.168.1.82:8101" />
     <allow-navigation href="http://192.168.1.82:8100" />
     <allow-navigation href="http://169.254.84.121:8100" />
-    <engine name="browser" spec="^4.1.0" />
     <engine name="ios" spec="~4.5.3" />
     <plugin name="cordova-plugin-camera" spec="^2.4.1" />
     <plugin name="cordova-plugin-device" spec="^1.1.4" />
@@ -92,6 +91,6 @@
     <plugin name="com.paypal.cordova.mobilesdk" spec="^3.5.0" />
     <plugin name="cordova-plugin-console" spec="^1.1.0" />
     <plugin name="cordova-plugin-geolocation" spec="~2.4.3">
-        <variable name="GEOLOCATION_USAGE_DESCRIPTION" value="Necesitamos conocer tu ubicación" />
+        <variable name="GEOLOCATION_USAGE_DESCRIPTION" value="To locate you" />
     </plugin>
 </widget>
