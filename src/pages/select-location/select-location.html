@@ -7,7 +7,7 @@
 <ion-header>
 
   <ion-navbar>
-    <ion-title>select-location</ion-title>
+    <ion-title>Úbica tu negocio</ion-title>
   </ion-navbar>
 
   <ion-toolbar no-border-top>
@@ -19,8 +19,17 @@
 
 <ion-content padding>
 
-  <agm-map [latitude]="location.latitude" [longitude]="location.longitude" [zoom]="zoom">
+  <agm-map [streetViewControl]="false" [latitude]="location.latitude" [longitude]="location.longitude" [zoom]="zoom" (mapClick)="addMarker($event)">
     <agm-marker [latitude]="location.latitude" [longitude]="location.longitude"></agm-marker>
   </agm-map>
 
 </ion-content>
+
+<ion-footer *ngIf="!firstLoad">
+  <ion-toolbar>
+    <button ion-button icon-end full>
+      Confirmar Ubicación
+      <ion-icon name="compass"></ion-icon>
+    </button>
+  </ion-toolbar>
+</ion-footer>

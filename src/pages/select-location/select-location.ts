@@ -4,6 +4,8 @@ import { LocationService } from '../../app/services/location.service';
 import { Location } from '../../app/models/Location';
 import { AgmCoreModule } from '@agm/core';
 import { MapsAPILoader } from '@agm/core';
+import { LoadingController } from 'ionic-angular';
+import { AlertController } from 'ionic-angular';
 
 declare var google:any;
 
@@ -24,12 +26,17 @@ export class SelectLocationPage {
 
   private location : Location;
   public zoom : number;
+  private loading;
+  private firstLoad : boolean;
+
 
 
   constructor(public navCtrl: NavController,
     public navParams: NavParams,
     private locationService : LocationService,
-    private mapsAPILoader : MapsAPILoader) {
+    private mapsAPILoader : MapsAPILoader,
+    private loadingCtrl : LoadingController,
+    private alertController : AlertController) {
       this.location = new Location();
   }
 
@@ -38,9 +45,19 @@ export class SelectLocationPage {
   }
 
   ionViewWillEnter() {
+
+    this.firstLoad = true;
+
+    this.loading = this.loadingCtrl.create({
+      content: 'Estamos obteniendo tu ubicación...',
+      spinner: 'bubbles'
+    });
+    this.loading.present();
+
     this.zoom = 17;
     this.loadCurrentPosition();
     this.autocomplete();
+
   }
 
   loadCurrentPosition() {
@@ -48,9 +65,8 @@ export class SelectLocationPage {
     this.locationService.getLocalization().then(
       (resp) => {
         this.location = new Location();
-        this.location.latitude = resp.coords.latitude;
-        this.location.longitude = resp.coords.longitude;
-        this.getAddressFromCoordinates();
+        let latlng = { lat: resp.coords.latitude , lng: resp.coords.longitude };
+        this.getAddressFromCoordinates( latlng );
       }
     ).catch(
 
@@ -62,12 +78,18 @@ export class SelectLocationPage {
 
   }
 
-  getAddressFromCoordinates() {
+  getAddressFromCoordinates( latlng : any ) {
+    this.location.latitude = latlng.lat;
+    this.location.longitude = latlng.lng;
     let geocoder = new google.maps.Geocoder();
-    let latlng = {lat:this.location.latitude , lng: this.location.longitude};
     geocoder.geocode( {'location': latlng}, (results, status) => {
       this.location.address = results[0].formatted_address;
       console.log(JSON.stringify(this.location));
+      if ( this.firstLoad ) {
+        this.firstLoad = false;
+        this.loading.dismiss();
+        this.presentStartAdvice();
+      }
     });
   }
 
@@ -81,6 +103,21 @@ export class SelectLocationPage {
         console.log(this.location);
       });
     });
+  }
+
+  addMarker( $event : any) {
+    let latlng = { lat: $event.coords.lat , lng: $event.coords.lng };
+    this.getAddressFromCoordinates( latlng );
+  }
+
+  presentStartAdvice() {
+    let alert = this.alertController.create({
+      title: 'Selecciona la ubicación de tu negocio',
+      subTitle: `Autómaticamente pusimos tu ubicación actual como la dirección de tu negocio. Da click en el mapa para seleccionar y cambiar la ubicación o usa el buscador de la parte superior para encontrar la ubicación de tu negocio.`,
+      buttons: ['Entendido'],
+      enableBackdropDismiss: false
+    });
+    alert.present();
   }
 
 }
