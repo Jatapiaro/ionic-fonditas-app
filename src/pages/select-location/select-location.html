@@ -20,14 +20,14 @@
 <ion-content padding>
 
   <agm-map [streetViewControl]="false" [latitude]="location.latitude" [longitude]="location.longitude" [zoom]="zoom" (mapClick)="addMarker($event)">
-    <agm-marker [latitude]="location.latitude" [longitude]="location.longitude"></agm-marker>
+    <agm-marker iconUrl="assets/images/store.png" [latitude]="location.latitude" [longitude]="location.longitude"></agm-marker>
   </agm-map>
 
 </ion-content>
 
 <ion-footer *ngIf="!firstLoad">
   <ion-toolbar>
-    <button ion-button icon-end full>
+    <button (click)="confirmLocation()" ion-button icon-end full>
       Confirmar Ubicación
       <ion-icon name="compass"></ion-icon>
     </button>

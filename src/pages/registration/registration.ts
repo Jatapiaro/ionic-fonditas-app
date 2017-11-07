@@ -130,8 +130,12 @@ export class RegistrationPage {
 
   }
 
-  goToSignUp(){
-    this.navCtrl.push(SignUpPage);
+  goToSignUp() {
+    this.navCtrl.push( SignUpPage, { asCostumer: true } );
+  }
+
+  goToSignUpWithRestaurant() {
+    this.navCtrl.push( SignUpPage, { asCostumer: false } );
   }
 
   goToMapModal() {

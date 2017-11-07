@@ -27,8 +27,7 @@ export class SelectLocationPage {
   private location : Location;
   public zoom : number;
   private loading;
-  private firstLoad : boolean;
-
+  public firstLoad : boolean;
 
 
   constructor(public navCtrl: NavController,
@@ -46,7 +45,7 @@ export class SelectLocationPage {
 
   ionViewWillEnter() {
 
-    this.firstLoad = true;
+    this.firstLoad = this.locationService.firstLoad;
 
     this.loading = this.loadingCtrl.create({
       content: 'Estamos obteniendo tu ubicación...',
@@ -61,6 +60,13 @@ export class SelectLocationPage {
   }
 
   loadCurrentPosition() {
+
+    let location = this.locationService.getLocalizationObject();
+    if ( location.latitude ){
+      let latlng = { lat: location.latitude , lng: location.longitude };
+      this.getAddressFromCoordinates( latlng );
+      return;
+    }
 
     this.locationService.getLocalization().then(
       (resp) => {
@@ -85,9 +91,9 @@ export class SelectLocationPage {
     geocoder.geocode( {'location': latlng}, (results, status) => {
       this.location.address = results[0].formatted_address;
       console.log(JSON.stringify(this.location));
+      this.loading.dismiss();
       if ( this.firstLoad ) {
         this.firstLoad = false;
-        this.loading.dismiss();
         this.presentStartAdvice();
       }
     });
@@ -113,11 +119,18 @@ export class SelectLocationPage {
   presentStartAdvice() {
     let alert = this.alertController.create({
       title: 'Selecciona la ubicación de tu negocio',
-      subTitle: `Autómaticamente pusimos tu ubicación actual como la dirección de tu negocio. Da click en el mapa para seleccionar y cambiar la ubicación o usa el buscador de la parte superior para encontrar la ubicación de tu negocio.`,
+      subTitle: `<p>Autómaticamente pusimos tu ubicación actual como la dirección de tu negocio. Da click en el mapa para seleccionar y cambiar la ubicación o usa el buscador de la parte superior para encontrar la ubicación de tu negocio.`,
       buttons: ['Entendido'],
       enableBackdropDismiss: false
     });
     alert.present();
+  }
+
+  confirmLocation() {
+    console.log("Confirming location");
+    this.locationService.setLocalizationObject( this.location );
+    this.locationService.firstLoad = false;
+    this.navCtrl.pop();
   }
 
 }

@@ -3,11 +3,13 @@ import 'rxjs/Rx';
 import { Storage } from '@ionic/storage';
 import { LoadingController, Loading } from "ionic-angular";
 import { HttpService } from "./http-service.service";
+import { User } from "../models/User";
 
 @Injectable()
 export class AuthenticationService {
 
   public token : string = '';
+  public user : User;
 
   constructor( private httpService : HttpService) { }
 
@@ -31,6 +33,22 @@ export class AuthenticationService {
         return error.json();
       }
     );
+  }
+
+  public registerWithRestaurant( data : any ) {
+
+  }
+
+  public refreshUser() {
+    this.user = new User();
+  }
+
+  public startPreservingUser( user : User ) {
+    this.user = user;
+  }
+
+  public getPreservedUser() {
+    return this.user;
   }
 
 }

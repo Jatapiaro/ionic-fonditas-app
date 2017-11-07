@@ -7,6 +7,7 @@ import { Location } from '../models/Location';
 @Injectable()
 export class LocationService {
 
+  public firstLoad : boolean = true;
   location : Location = new Location();
 
   constructor( private geolocation : Geolocation ) { }
@@ -15,8 +16,17 @@ export class LocationService {
     return this.geolocation.getCurrentPosition();
   }
 
+  getLocalizationObject() {
+    return this.location;
+  }
+
+  setLocalizationObject( location : Location ) {
+    this.location = location;
+  }
+
   resetLocationObject() {
     this.location = new Location();
+    this.firstLoad = true;
   }
 
 }

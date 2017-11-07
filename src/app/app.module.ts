@@ -33,6 +33,7 @@ import { LocationService } from '../app/services/location.service';
 import { RegistrationPage } from '../pages/registration/registration';
 import { SignUpPage } from '../pages/sign-up/sign-up';
 import { SelectLocationPage } from '../pages/select-location/select-location';
+import { RestaurantRegistrationPage } from '../pages/restaurant-registration/restaurant-registration';
 
 
 ///////////// Favourites Pages /////////////
@@ -100,6 +101,7 @@ import { AgmCoreModule } from '@agm/core';
     ProductInfoPage,
     OrderDetailsPage,
     SelectLocationPage,
+    RestaurantRegistrationPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -133,6 +135,7 @@ import { AgmCoreModule } from '@agm/core';
     ProductInfoPage,
     OrderDetailsPage,
     SelectLocationPage,
+    RestaurantRegistrationPage,
   ],
   providers: [
     StatusBar,
