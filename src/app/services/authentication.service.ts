@@ -25,6 +25,7 @@ export class AuthenticationService {
   }
 
   public register( data : any ){
+    console.log("Calling register");
     return this.httpService.makePost('register', data).map(
       res => {
         return res.json().token;
@@ -36,7 +37,15 @@ export class AuthenticationService {
   }
 
   public registerWithRestaurant( data : any ) {
-
+    console.log("Calling register with restaurant");
+    return this.httpService.makePost('register-with-restaurant', data).map(
+      res => {
+        return res.json();
+      },
+      error => {
+        return error.json();
+      }
+    );
   }
 
   public refreshUser() {

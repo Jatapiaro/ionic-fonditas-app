@@ -36,6 +36,7 @@ export class RegistrationPage {
   }
 
   ionViewDidLoad() {
+
     if ( localStorage.getItem('token') ){
 
       setTimeout(() => {
@@ -45,7 +46,13 @@ export class RegistrationPage {
     }else{
       this.showContent = true;
     }
+
   }
+
+  ionViewWillEnter() {
+  }
+
+
 
   login(){
 

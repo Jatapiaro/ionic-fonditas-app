@@ -9,6 +9,7 @@ import { TabsPage } from  '../tabs/tabs';
 import { Camera, CameraOptions } from '@ionic-native/camera';
 import { ImagesService } from '../../app/services/images.service';
 import { RestaurantRegistrationPage } from '../restaurant-registration/restaurant-registration';
+import { ErrorsService } from '../../app/services/errors.service';
 
 /**
  * Generated class for the SignUpPage page.
@@ -36,7 +37,8 @@ export class SignUpPage {
     private loadingCtrl : LoadingController,
     private authenticationService : AuthenticationService,
     private camera : Camera,
-    private imagesService : ImagesService) {
+    private imagesService : ImagesService,
+    private errorsService : ErrorsService) {
 
       this.asCostumer = this.navParams.get( 'asCostumer' );
 
@@ -156,14 +158,13 @@ export class SignUpPage {
       }
 
     }else{
-      this.showErrors( errors );
+      this.errorsService.showErrors( errors );
     }
   }
 
   public next(){
 
     let errors = this.userDataValidation();
-    errors = [];
     if ( errors.length == 0 ) {
 
       if ( this.user.password !== this.passwordConfirmation ){
@@ -178,31 +179,43 @@ export class SignUpPage {
       } else {
 
         this.authenticationService.startPreservingUser( this.user );
-        this.navCtrl.push( RestaurantRegistrationPage );
+        var data = {
+          email : this.user.email
+        }
+        let loading = this.loadingCtrl.create({
+          content: 'Espera por favor...',
+          spinner: 'bubbles'
+        });
+
+        loading.present();
+
+        this.validEmailService.checkAvailability( JSON.stringify( data ) ).subscribe(
+          data => {
+            if ( !data ) {
+              loading.dismiss();
+              let alert = this.alertController.create({
+                title: 'Error en el email',
+                subTitle:'<ul class="align-left-errors"><li>El correo que ingresaste ya ha sido registrado</li></ul>',
+                buttons: ['Cerrar']
+              });
+              alert.present();
+            } else {
+              loading.dismiss();
+              this.navCtrl.push( RestaurantRegistrationPage );
+            }
+          },
+          error => {
+            console.log("error");
+          }
+        );
+
 
       }
 
     } else {
-      this.showErrors( errors );
+      this.errorsService.showErrors( errors );
     }
 
-  }
-
-  public showErrors( errors : any ) {
-    var errorsString = '<ul class="align-left-errors">';
-
-    for ( var i = 0; i < errors.length; i++){
-      errorsString += `<li>${errors[i]}</li>`
-    }
-
-    errorsString += '</ul>';
-
-    let alert = this.alertController.create({
-      title: '¡Hay errores en tus datos!',
-      subTitle: errorsString,
-      buttons: ['Cerrar']
-    });
-    alert.present();
   }
 
   public userDataValidation() {

@@ -1,7 +1,7 @@
 export class Restaurant{
-  name : string;
-  description : string;
-  address : string;
+  name : string = '';
+  description : string = '';
+  address : string = '';
   latitude : number;
   longitude : number;
   photo_url : string;

@@ -24,6 +24,7 @@ import { RestaurantsService } from '../app/services/restaurants.service';
 import { OrdersService } from '../app/services/orders.service';
 import { UserService } from '../app/services/user.service';
 import { LocationService } from '../app/services/location.service';
+import { ErrorsService } from '../app/services/errors.service';
 
 ///////////// Registration Pages /////////////
 /*
@@ -149,6 +150,7 @@ import { AgmCoreModule } from '@agm/core';
     DatePicker,
     ImagesService,
     PayPal,
+    ErrorsService,
     Geolocation,
     UserService,
     LocationService,

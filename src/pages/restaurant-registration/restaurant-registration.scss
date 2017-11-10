@@ -84,6 +84,8 @@
     }
 
     .img-filtered {
+      margin-left: auto;
+      margin-right: auto;
       filter: grayscale(70%) contrast(30%);
     }
 

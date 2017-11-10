@@ -106,7 +106,8 @@ export class SelectLocationPage {
         let place = autocomplete.getPlace();
         this.location.latitude  = place.geometry.location.lat();
         this.location.longitude = place.geometry.location.lng();
-        console.log(this.location);
+        this.location.address = place.formatted_address;
+        console.log(place);
       });
     });
   }
