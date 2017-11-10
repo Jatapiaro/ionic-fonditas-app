@@ -154,8 +154,6 @@ export class RestaurantRegistrationPage {
           restaurant: this.restaurant
         }
 
-        console.log("Data for send: "+JSON.stringify(data));
-
 
         this.authenticationService.registerWithRestaurant( JSON.stringify( data ) ).subscribe(
           res => {
