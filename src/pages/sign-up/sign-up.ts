@@ -8,6 +8,8 @@ import { AuthenticationService } from '../../app/services/authentication.service
 import { TabsPage } from  '../tabs/tabs';
 import { Camera, CameraOptions } from '@ionic-native/camera';
 import { ImagesService } from '../../app/services/images.service';
+import { RestaurantRegistrationPage } from '../restaurant-registration/restaurant-registration';
+import { ErrorsService } from '../../app/services/errors.service';
 
 /**
  * Generated class for the SignUpPage page.
@@ -25,6 +27,7 @@ export class SignUpPage {
 
   public user : User = new User();
   public passwordConfirmation : string = '';
+  public asCostumer : boolean;
 
 
   constructor(public navCtrl: NavController,
@@ -34,7 +37,10 @@ export class SignUpPage {
     private loadingCtrl : LoadingController,
     private authenticationService : AuthenticationService,
     private camera : Camera,
-    private imagesService : ImagesService) {
+    private imagesService : ImagesService,
+    private errorsService : ErrorsService) {
+
+      this.asCostumer = this.navParams.get( 'asCostumer' );
 
   }
 
@@ -44,7 +50,9 @@ export class SignUpPage {
   }
 
   ionViewWillEnter() {
-    this.user = new User();
+    console.log("Entering");
+    this.user = ( this.authenticationService.user )? this.authenticationService.user : new User();
+    console.log(JSON.stringify(this.user));
   }
 
 
@@ -66,40 +74,10 @@ export class SignUpPage {
   }
 
   public register() {
-    this.userDataValidation();
-  }
 
-  public userDataValidation() {
+    let errors = this.userDataValidation();
 
-    var errors = [];
-
-    this.trimUserData();
-
-    if ( this.user.name.length < 3 ){
-      errors.push('El nombre debe tener al menos 3 caracteres');
-    }
-
-    if ( this.user.last_name.length < 3 ){
-      errors.push('El apellido debe tener al menos 3 caracteres');
-    }
-
-    if ( !this.validEmailService.validateEmail(this.user.email) ){
-      errors.push('Ingresa un email válido');
-    }
-
-    if ( this.user.password.length < 6 ){
-      errors.push('El password debe tener al menos 6 caracteres');
-    }
-
-    if ( this.passwordConfirmation.length < 6 ){
-      errors.push('La confirmación del password debe tener al menos 6 caracteres');
-    }
-
-    if ( this.user.photo_dummy === 'assets/images/profile-placeholder.png' ) {
-      errors.push('Debes poner tu foto de perfil');
-    }
-
-    if ( errors.length == 0 ){
+    if ( errors.length == 0 ) {
 
       /*
       * Now we validate the password match
@@ -157,6 +135,7 @@ export class SignUpPage {
 
                 this.authenticationService.register(JSON.stringify(jsonUser)).subscribe(
                   data => {
+                    this.authenticationService.refreshUser();
                     localStorage.setItem('token', `Bearer ${data}`);
                     loading.dismiss();
                     this.navCtrl.push(TabsPage);
@@ -179,31 +158,106 @@ export class SignUpPage {
       }
 
     }else{
+      this.errorsService.showErrors( errors );
+    }
+  }
 
-      var errorsString = '<ul class="align-left-errors">';
+  public next(){
 
-      for ( var i = 0; i < errors.length; i++){
-        errorsString += `<li>${errors[i]}</li>`
+    let errors = this.userDataValidation();
+    if ( errors.length == 0 ) {
+
+      if ( this.user.password !== this.passwordConfirmation ){
+
+        let alert = this.alertController.create({
+          title: 'Error en el password',
+          subTitle:'<ul class="align-left-errors"><li>El password y  su confirmación no coinciden</li></ul>',
+          buttons: ['Cerrar']
+        });
+        alert.present();
+
+      } else {
+
+        this.authenticationService.startPreservingUser( this.user );
+        var data = {
+          email : this.user.email
+        }
+        let loading = this.loadingCtrl.create({
+          content: 'Espera por favor...',
+          spinner: 'bubbles'
+        });
+
+        loading.present();
+
+        this.validEmailService.checkAvailability( JSON.stringify( data ) ).subscribe(
+          data => {
+            if ( !data ) {
+              loading.dismiss();
+              let alert = this.alertController.create({
+                title: 'Error en el email',
+                subTitle:'<ul class="align-left-errors"><li>El correo que ingresaste ya ha sido registrado</li></ul>',
+                buttons: ['Cerrar']
+              });
+              alert.present();
+            } else {
+              loading.dismiss();
+              this.navCtrl.push( RestaurantRegistrationPage );
+            }
+          },
+          error => {
+            console.log("error");
+          }
+        );
+
+
       }
 
-      errorsString += '</ul>';
-
-      let alert = this.alertController.create({
-        title: '¡Hay errores en tus datos!',
-        subTitle: errorsString,
-        buttons: ['Cerrar']
-      });
-      alert.present();
-
+    } else {
+      this.errorsService.showErrors( errors );
     }
 
   }
 
+  public userDataValidation() {
+
+    let errors = [];
+    this.trimUserData();
+
+    if ( this.user.name.length < 3 ){
+      errors.push('El nombre debe tener al menos 3 caracteres');
+    }
+
+    if ( this.user.last_name.length < 3 ){
+      errors.push('El apellido debe tener al menos 3 caracteres');
+    }
+
+    if ( !this.validEmailService.validateEmail(this.user.email) ){
+      errors.push('Ingresa un email válido');
+    }
+
+    if ( this.user.password.length < 6 ){
+      errors.push('El password debe tener al menos 6 caracteres');
+    }
+
+    if ( this.passwordConfirmation.length < 6 ){
+      errors.push('La confirmación del password debe tener al menos 6 caracteres');
+    }
+
+    if ( this.user.photo_dummy === 'assets/images/profile-placeholder.png' ) {
+      errors.push('Debes poner tu foto de perfil');
+    }
+
+    return errors;
+
+  }
+
   private trimUserData() {
+
     this.user.name = this.user.name.trim();
     this.user.last_name = this.user.last_name.trim();
     this.user.email = this.user.email.trim();
     this.passwordConfirmation = this.passwordConfirmation.trim();
+
   }
 
 

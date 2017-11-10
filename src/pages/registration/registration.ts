@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { IonicPage, NavController, NavParams, ModalController } from 'ionic-angular';
 import { ValidEmailService } from '../../app/services/valid-email.service';
 import { TabsPage } from  '../tabs/tabs';
 import { SignUpPage } from '../sign-up/sign-up';
 import { AlertController } from 'ionic-angular';
 import { AuthenticationService } from '../../app/services/authentication.service';
 import { LoadingController } from 'ionic-angular';
+import { SelectLocationPage } from '../select-location/select-location';
 
 /**
  * Generated class for the RegistrationPage page.
@@ -30,10 +31,12 @@ export class RegistrationPage {
     private validEmailService : ValidEmailService,
     private alertController : AlertController,
     private authenticationService : AuthenticationService,
-    private loadingCtrl: LoadingController) {
+    private loadingCtrl: LoadingController,
+    public modalCtrl: ModalController) {
   }
 
   ionViewDidLoad() {
+
     if ( localStorage.getItem('token') ){
 
       setTimeout(() => {
@@ -43,7 +46,13 @@ export class RegistrationPage {
     }else{
       this.showContent = true;
     }
+
   }
+
+  ionViewWillEnter() {
+  }
+
+
 
   login(){
 
@@ -128,8 +137,17 @@ export class RegistrationPage {
 
   }
 
-  goToSignUp(){
-    this.navCtrl.push(SignUpPage);
+  goToSignUp() {
+    this.navCtrl.push( SignUpPage, { asCostumer: true } );
+  }
+
+  goToSignUpWithRestaurant() {
+    this.navCtrl.push( SignUpPage, { asCostumer: false } );
+  }
+
+  goToMapModal() {
+    let modal = this.modalCtrl.create( SelectLocationPage );
+    modal.present();
   }
 
 

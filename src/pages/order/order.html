@@ -294,8 +294,10 @@
 </ion-content>
 
 <ion-footer *ngIf="cart.total > 0">
-  <button (click)="order();" ion-button icon-end full>
-    Total: {{ cart.total | currency:'MXN':true:'1.2-2' }} - Ver el carrito
-    <ion-icon name="cart"></ion-icon>
-  </button>
+  <ion-toolbar>
+    <button (click)="order();" ion-button icon-end full>
+      Total: {{ cart.total | currency:'MXN':true:'1.2-2' }} - Ver el carrito
+      <ion-icon name="cart"></ion-icon>
+    </button>
+  </ion-toolbar>
 </ion-footer>

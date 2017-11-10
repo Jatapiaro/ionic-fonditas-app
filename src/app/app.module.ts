@@ -23,6 +23,8 @@ import { ImagesService } from '../app/services/images.service';
 import { RestaurantsService } from '../app/services/restaurants.service';
 import { OrdersService } from '../app/services/orders.service';
 import { UserService } from '../app/services/user.service';
+import { LocationService } from '../app/services/location.service';
+import { ErrorsService } from '../app/services/errors.service';
 
 ///////////// Registration Pages /////////////
 /*
@@ -31,6 +33,8 @@ import { UserService } from '../app/services/user.service';
 */
 import { RegistrationPage } from '../pages/registration/registration';
 import { SignUpPage } from '../pages/sign-up/sign-up';
+import { SelectLocationPage } from '../pages/select-location/select-location';
+import { RestaurantRegistrationPage } from '../pages/restaurant-registration/restaurant-registration';
 
 
 ///////////// Favourites Pages /////////////
@@ -68,7 +72,7 @@ import { OrderDetailsPage } from '../pages/order-details/order-details';
 import { Camera } from '@ionic-native/camera';
 import { DatePicker } from '@ionic-native/date-picker';
 import { PayPal } from '@ionic-native/paypal';
-
+import { Geolocation } from '@ionic-native/geolocation'
 
 ///////////// Native Plugins /////////////
 /*
@@ -76,6 +80,9 @@ import { PayPal } from '@ionic-native/paypal';
 * Please on the //Pipes section
 */
 import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
+
+///////////// Maps /////////////
+import { AgmCoreModule } from '@agm/core';
 
 @NgModule({
   declarations: [
@@ -94,6 +101,8 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     PurchaseConfirmationPage,
     ProductInfoPage,
     OrderDetailsPage,
+    SelectLocationPage,
+    RestaurantRegistrationPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -103,6 +112,11 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     IonicModule.forRoot(MyApp,{
       backButtonText: 'Regresar',
       tabsHideOnSubPages: true,
+    }),
+    //Maps
+    AgmCoreModule.forRoot({
+      apiKey: 'AIzaSyC8BlCTDf-VeD4R_8GlTTuwKBIQ9HaUhl4',
+      libraries: ['places']
     }),
   ],
   bootstrap: [IonicApp],
@@ -121,6 +135,8 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     OrdersPage,
     ProductInfoPage,
     OrderDetailsPage,
+    SelectLocationPage,
+    RestaurantRegistrationPage,
   ],
   providers: [
     StatusBar,
@@ -134,7 +150,10 @@ import { LisToTextPipe } from '../app/pipes/list-to-text.pipe';
     DatePicker,
     ImagesService,
     PayPal,
+    ErrorsService,
+    Geolocation,
     UserService,
+    LocationService,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]
 })

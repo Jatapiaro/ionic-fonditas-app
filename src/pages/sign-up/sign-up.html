@@ -39,10 +39,10 @@
           <ion-label><ion-icon name="lock"></ion-icon></ion-label>
           <ion-input [(ngModel)]="passwordConfirmation" placeholder="Confirmación de password" type="password"></ion-input>
         </ion-item>
-
       </ion-list>
 
-      <button ion-button (click)="register()" class="continue-button">Registrarse</button>
+      <button *ngIf="asCostumer" ion-button (click)="register()" class="continue-button">Registrarse</button>
+      <button *ngIf="!asCostumer" ion-button (click)="next()" class="continue-button">Siguiente</button>
 
     </ion-col>
   </ion-row>
