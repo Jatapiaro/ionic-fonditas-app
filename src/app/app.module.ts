@@ -63,6 +63,8 @@ import { ProductInfoPage } from '../pages/product-info/product-info';
 import { OrdersPage } from '../pages/orders/orders';
 //Take this as MyOrderDetailsPage
 import { OrderDetailsPage } from '../pages/order-details/order-details';
+//This is the administration pages
+import { AdministrationDashboardPage } from '../pages/administration-dashboard/administration-dashboard';
 
 
 ///////////// Native Plugins /////////////
@@ -103,6 +105,7 @@ import { AgmCoreModule } from '@agm/core';
     OrderDetailsPage,
     SelectLocationPage,
     RestaurantRegistrationPage,
+    AdministrationDashboardPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -137,6 +140,7 @@ import { AgmCoreModule } from '@agm/core';
     OrderDetailsPage,
     SelectLocationPage,
     RestaurantRegistrationPage,
+    AdministrationDashboardPage,
   ],
   providers: [
     StatusBar,
