@@ -7,6 +7,7 @@ import { AlertController } from 'ionic-angular';
 import { AuthenticationService } from '../../app/services/authentication.service';
 import { LoadingController } from 'ionic-angular';
 import { SelectLocationPage } from '../select-location/select-location';
+import { AdministrationDashboardPage } from '../administration-dashboard/administration-dashboard';
 
 /**
  * Generated class for the RegistrationPage page.
@@ -40,7 +41,11 @@ export class RegistrationPage {
     if ( localStorage.getItem('token') ){
 
       setTimeout(() => {
-        this.navCtrl.push(TabsPage);
+        if ( this.authenticationService.isOwner() ) {
+          this.navCtrl.push( TabsPage, { selectedTab: 2 } );
+        } else {
+          this.navCtrl.push( TabsPage );
+        }
       }, 1300);
 
     }else{
@@ -118,7 +123,11 @@ export class RegistrationPage {
         token => {
           localStorage.setItem('token', `Bearer ${token}`);
           loading.dismiss();
-          this.navCtrl.push(TabsPage);
+          if ( this.authenticationService.isOwner() ) {
+            this.navCtrl.push( TabsPage, { selectedTab: 2 } );
+          } else {
+            this.navCtrl.push( TabsPage );
+          }
         },
         error => {
 

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-
+import { NavParams } from 'ionic-angular';
 import { AboutPage } from '../about/about';
 import { ContactPage } from '../contact/contact';
 import { FavouritesPage } from '../favourites/favourites';
@@ -13,16 +13,21 @@ import { AuthenticationService } from '../../app/services/authentication.service
 })
 export class TabsPage {
 
+
   tab1Root = FavouritesPage;
   tab2Root = SearchRestaurantsPage;
   tab3Root = AdministrationDashboardPage;
   tab4Root = OrdersPage;
   tab5Root = ContactPage;
+  selectedIndex = 0;
 
 
   isOwner : boolean;
 
-  constructor(public authenticationService : AuthenticationService) {
+  constructor(public authenticationService : AuthenticationService,
+    private navParams : NavParams) {
     this.isOwner = this.authenticationService.isOwner();
+    this.selectedIndex = this.navParams.get('selectedTab') || 0;
   }
+
 }
