@@ -37,12 +37,14 @@ import { SelectLocationPage } from '../pages/select-location/select-location';
 import { RestaurantRegistrationPage } from '../pages/restaurant-registration/restaurant-registration';
 
 
-///////////// Favourites Pages /////////////
+///////////// Restaurants Pages /////////////
 /*
 * Each time you create a new page, add it on the declarations array
 * and also on the entryComponents array
 */
 import { FavouritesPage } from  '../pages/favourites/favourites';
+import { SearchRestaurantsPage } from '../pages/search-restaurants/search-restaurants';
+
 
 ///////////// Order Pages /////////////
 /*
@@ -106,6 +108,7 @@ import { AgmCoreModule } from '@agm/core';
     SelectLocationPage,
     RestaurantRegistrationPage,
     AdministrationDashboardPage,
+    SearchRestaurantsPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -141,6 +144,7 @@ import { AgmCoreModule } from '@agm/core';
     SelectLocationPage,
     RestaurantRegistrationPage,
     AdministrationDashboardPage,
+    SearchRestaurantsPage,
   ],
   providers: [
     StatusBar,

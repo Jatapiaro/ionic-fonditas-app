@@ -4,6 +4,9 @@ import { AboutPage } from '../about/about';
 import { ContactPage } from '../contact/contact';
 import { FavouritesPage } from '../favourites/favourites';
 import { OrdersPage } from '../orders/orders';
+import { SearchRestaurantsPage } from '../search-restaurants/search-restaurants';
+import { AdministrationDashboardPage } from '../administration-dashboard/administration-dashboard';
+import { AuthenticationService } from '../../app/services/authentication.service';
 
 @Component({
   templateUrl: 'tabs.html'
@@ -11,10 +14,15 @@ import { OrdersPage } from '../orders/orders';
 export class TabsPage {
 
   tab1Root = FavouritesPage;
-  tab2Root = OrdersPage;
-  tab3Root = ContactPage;
+  tab2Root = SearchRestaurantsPage;
+  tab3Root = AdministrationDashboardPage;
+  tab4Root = OrdersPage;
+  tab5Root = ContactPage;
 
-  constructor() {
 
+  isOwner : boolean;
+
+  constructor(public authenticationService : AuthenticationService) {
+    this.isOwner = this.authenticationService.isOwner();
   }
 }
