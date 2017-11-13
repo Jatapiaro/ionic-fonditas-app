@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { UserService } from '../../app/services/user.service';
 import { CreateProductPage } from '../create-product/create-product';
 import { MyProductsPage } from '../my-products/my-products';
+import { DayMenuPage } from '../day-menu/day-menu';
 
 /**
  * Generated class for the AdministrationDashboardPage page.
@@ -63,6 +64,10 @@ export class AdministrationDashboardPage {
 
   public goToMyProductsPage() {
     this.navCtrl.push( MyProductsPage, { 'restaurant': this.restaurant } );
+  }
+
+  public goToDayMenuPage() {
+    this.navCtrl.push( DayMenuPage, { 'dayMenu': this.restaurant.dayMenu } );
   }
 
   private orderDishes() {

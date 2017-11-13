@@ -1,0 +1,97 @@
+<!--
+  Generated template for the DayMenuPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>Menú del Día</ion-title>
+  </ion-navbar>
+
+  <ion-toolbar no-padding>
+    <ion-row no-padding>
+      <ion-col col-6 no-padding>
+        <button *ngIf="showingProducts" ion-button full icon-start>
+          Tus Productos
+        </button>
+        <button (click)="switchData();" *ngIf="!showingProducts" clear ion-button full icon-start>
+          Tus Productos
+        </button>
+      </ion-col>
+      <ion-col col-6 no-padding>
+        <button *ngIf="!showingProducts" ion-button full color="primary" icon-start>
+          Menú del Día
+        </button>
+        <button (click)="switchData();" *ngIf="showingProducts" ion-button full color="primary" clear icon-start>
+          Menú del Día
+        </button>
+      </ion-col>
+    </ion-row>
+  </ion-toolbar>
+
+</ion-header>
+
+
+<ion-content padding>
+
+  <!-- List for entries -->
+  <ion-list>
+
+
+    <ion-list-header>
+      <ion-icon name="icon-food"></ion-icon>
+      Entradas
+    </ion-list-header>
+
+    <ion-card>
+
+      <ion-row *ngFor="let item of showData.starters; let i = index;">
+
+        <ion-col col-12>
+          <ion-item>
+            <ion-avatar item-start>
+              <img *ngIf="!item.photo_url" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
+            </ion-avatar>
+            <div *ngIf="!item.sold_out">
+              <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
+          </ion-item>
+        </ion-col>
+
+        <ion-col col-12>
+          <ion-item>
+            <ion-row *ngIf="!item.active" float-right>
+              <button (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
+                Publicar en el menú del día - {{item.active}}
+                <ion-icon name="add-circle"></ion-icon>
+              </button>
+            </ion-row>
+          </ion-item>
+        </ion-col>
+
+      </ion-row>
+
+    </ion-card>
+
+  </ion-list>
+  <!-- End of list for entries -->
+
+
+</ion-content>
+
+
+<ion-footer *ngIf="showAddedAdvice">
+  <ion-toolbar>
+    <button color="success" ion-button icon-end full>
+      Producto añadido al menú del día
+      <ion-icon name="checkmark-circle"></ion-icon>
+    </button>
+  </ion-toolbar>
+</ion-footer>
