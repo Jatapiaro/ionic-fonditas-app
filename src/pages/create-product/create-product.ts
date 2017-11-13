@@ -71,7 +71,7 @@ export class CreateProductPage {
 
 
       } else {
-
+        console.log("With image");
         this.imagesService.upload(this.product.photo_dummy).then( (url) => {
           this.product.photo_url = url;
           this.product.photo_dummy = '';

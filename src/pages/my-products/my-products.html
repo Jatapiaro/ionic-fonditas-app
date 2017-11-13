@@ -30,7 +30,8 @@
         <ion-col>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" src="assets/images/profile-placeholder.png">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
             </ion-avatar>
             <h2>{{ item.name }}</h2>
             <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
@@ -59,7 +60,8 @@
         <ion-col>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" src="assets/images/profile-placeholder.png">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
             </ion-avatar>
             <h2>{{ item.name }}</h2>
             <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
@@ -88,7 +90,8 @@
         <ion-col>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" src="assets/images/profile-placeholder.png">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
             </ion-avatar>
             <h2>{{ item.name }}</h2>
             <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
@@ -117,7 +120,8 @@
         <ion-col>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" src="assets/images/profile-placeholder.png">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
             </ion-avatar>
             <h2>{{ item.name }}</h2>
             <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
@@ -146,7 +150,8 @@
         <ion-col>
           <ion-item>
             <ion-avatar item-start>
-              <img src="assets/images/profile-placeholder.png">
+              <img *ngIf="!item.photo_url" src="assets/images/profile-placeholder.png">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
             </ion-avatar>
             <h2>{{ item.name }}</h2>
             <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
