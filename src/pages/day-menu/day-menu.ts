@@ -43,6 +43,7 @@ export class DayMenuPage {
 
   public showingProducts : boolean = true;
   public showAddedAdvice : boolean = false;
+  public showRemovedAdvice : boolean = false;
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
     this.dayMenu = this.navParams.get('dayMenu');
@@ -64,6 +65,9 @@ export class DayMenuPage {
   }
 
   public addProductToDayMenu( item : any, index : number ) {
+    if ( this.showRemovedAdvice ) {
+      this.showRemovedAdvice = false;
+    }
     this.showAddedAdvice = true;
     this.pushProductToCorrectCategory ( item, index );
     setTimeout(() => {
@@ -72,13 +76,32 @@ export class DayMenuPage {
     console.log(item);
   }
 
+  public removeProductFromDayMenu( item : any, index : number ) {
+    if ( this.showAddedAdvice ) {
+      this.showAddedAdvice = false;
+    }
+    this.showRemovedAdvice = true;
+    this.pushProductToCorrectCategory ( item, index );
+    setTimeout(() => {
+      this.showRemovedAdvice = false;
+    }, 1500);
+    console.log(item);
+  }
+
+
   private pushProductToCorrectCategory( item : any, index : number ) {
     let category = item.category;
     switch( category ){
       case 'Entradas': {
-        this.currentMenu.starters[index].active = true;
-        this.currentMenu.starters.splice(index, 1);
-        this.publishedMenu.starters.push(item);
+        if ( !item.active ) {
+          this.currentMenu.starters[index].active = true;
+          this.currentMenu.starters.splice(index, 1);
+          this.publishedMenu.starters.push(item);
+        } else {
+          this.publishedMenu.starters[index].active = false;
+          this.publishedMenu.starters.splice(index, 1);
+          this.currentMenu.starters.push(item);
+        }
         break;
       }
       case 'Intermedios': {

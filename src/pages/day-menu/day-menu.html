@@ -68,9 +68,17 @@
         <ion-col col-12>
           <ion-item>
             <ion-row *ngIf="!item.active" float-right>
-              <button (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
-                Publicar en el menú del día - {{item.active}}
+              <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
+                Publicar en el menú del día
                 <ion-icon name="add-circle"></ion-icon>
+              </button>
+            </ion-row>
+          </ion-item>
+          <ion-item>
+            <ion-row *ngIf="item.active" float-right>
+              <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
+                Remover del menu del día
+                <ion-icon name="close-circle"></ion-icon>
               </button>
             </ion-row>
           </ion-item>
@@ -92,6 +100,15 @@
     <button color="success" ion-button icon-end full>
       Producto añadido al menú del día
       <ion-icon name="checkmark-circle"></ion-icon>
+    </button>
+  </ion-toolbar>
+</ion-footer>
+
+<ion-footer *ngIf="showRemovedAdvice">
+  <ion-toolbar>
+    <button color="danger" ion-button icon-end full>
+      Producto removido del menú del día
+      <ion-icon name="close-circle"></ion-icon>
     </button>
   </ion-toolbar>
 </ion-footer>
