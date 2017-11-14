@@ -18,6 +18,10 @@ export class HttpService {
     return this.http.post( `${this.url}${endpoint}`, data, { headers : this.getHeaders(authenticated) } );
   }
 
+  public makePut( endpoint : string, data : any, authenticated : boolean = false ) {
+    return this.http.put( `${this.url}${endpoint}`, data, { headers : this.getHeaders(authenticated) } );
+  }
+
   public makeGet( endpoint : string, authenticated : boolean = false ) {
     return this.http.get( `${this.url}${endpoint}`, { headers : this.getHeaders(authenticated) } );
   }

@@ -16,7 +16,10 @@ export class AuthenticationService {
   public authenticate( data : any ){
     return this.httpService.makePost('authenticate', data, false).map(
       res => {
-        return res.json().token;
+        let jsonResponse = res.json();
+        console.log(jsonResponse.owner);
+        localStorage.setItem('owner', jsonResponse.owner);
+        return jsonResponse.token;
       },
       error => {
         return error.json();
@@ -27,6 +30,7 @@ export class AuthenticationService {
   public register( data : any ){
     return this.httpService.makePost('register', data).map(
       res => {
+        localStorage.setItem('owner', "false");
         return res.json().token;
       },
       error => {
@@ -38,6 +42,7 @@ export class AuthenticationService {
   public registerWithRestaurant( data : any ) {
     return this.httpService.makePost('register-with-restaurant', data).map(
       res => {
+        localStorage.setItem('owner', "true");
         return res.json();
       },
       error => {
@@ -56,6 +61,10 @@ export class AuthenticationService {
 
   public getPreservedUser() {
     return this.user;
+  }
+
+  public isOwner() {
+    return JSON.parse( localStorage.getItem('owner') );
   }
 
 }

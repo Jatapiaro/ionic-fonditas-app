@@ -25,6 +25,7 @@ import { OrdersService } from '../app/services/orders.service';
 import { UserService } from '../app/services/user.service';
 import { LocationService } from '../app/services/location.service';
 import { ErrorsService } from '../app/services/errors.service';
+import { ProductsService } from '../app/services/product.service';
 
 ///////////// Registration Pages /////////////
 /*
@@ -37,12 +38,14 @@ import { SelectLocationPage } from '../pages/select-location/select-location';
 import { RestaurantRegistrationPage } from '../pages/restaurant-registration/restaurant-registration';
 
 
-///////////// Favourites Pages /////////////
+///////////// Restaurants Pages /////////////
 /*
 * Each time you create a new page, add it on the declarations array
 * and also on the entryComponents array
 */
 import { FavouritesPage } from  '../pages/favourites/favourites';
+import { SearchRestaurantsPage } from '../pages/search-restaurants/search-restaurants';
+
 
 ///////////// Order Pages /////////////
 /*
@@ -64,6 +67,15 @@ import { OrdersPage } from '../pages/orders/orders';
 //Take this as MyOrderDetailsPage
 import { OrderDetailsPage } from '../pages/order-details/order-details';
 
+///////////// Administration Pages /////////////
+/*
+* Each time you create a new page, add it on the declarations array
+* and also on the entryComponents array
+*/
+import { AdministrationDashboardPage } from '../pages/administration-dashboard/administration-dashboard';
+import { CreateProductPage } from '../pages/create-product/create-product';
+import { MyProductsPage } from '../pages/my-products/my-products';
+import { DayMenuPage } from '../pages/day-menu/day-menu';
 
 ///////////// Native Plugins /////////////
 /*
@@ -103,6 +115,11 @@ import { AgmCoreModule } from '@agm/core';
     OrderDetailsPage,
     SelectLocationPage,
     RestaurantRegistrationPage,
+    AdministrationDashboardPage,
+    SearchRestaurantsPage,
+    CreateProductPage,
+    MyProductsPage,
+    DayMenuPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -137,6 +154,11 @@ import { AgmCoreModule } from '@agm/core';
     OrderDetailsPage,
     SelectLocationPage,
     RestaurantRegistrationPage,
+    AdministrationDashboardPage,
+    SearchRestaurantsPage,
+    CreateProductPage,
+    MyProductsPage,
+    DayMenuPage,
   ],
   providers: [
     StatusBar,
@@ -154,6 +176,7 @@ import { AgmCoreModule } from '@agm/core';
     Geolocation,
     UserService,
     LocationService,
+    ProductsService,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]
 })

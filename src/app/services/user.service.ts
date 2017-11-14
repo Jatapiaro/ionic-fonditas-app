@@ -20,4 +20,31 @@ export class UserService {
     );
   }
 
+  public myRestaurant() {
+    return this.httpService.makeGet('my-restaurant', true).map(
+      res => {
+        localStorage.setItem( 'token', res.headers.get('Authorization') );
+        return res.json().restaurant;
+      },
+      error => {
+        localStorage.setItem( 'token', error.headers.get('Authorization') );
+        return error.json();
+      }
+    );
+  }
+
+  public myRestaurantOpenClose() {
+    let data = {};
+    return this.httpService.makePut('my-restaurant-open-close', data, true).map(
+      res => {
+        localStorage.setItem( 'token', res.headers.get('Authorization') );
+        return res.json().restaurant;
+      },
+      error => {
+        localStorage.setItem( 'token', error.headers.get('Authorization') );
+        return error.json();
+      }
+    );
+  }
+
 }

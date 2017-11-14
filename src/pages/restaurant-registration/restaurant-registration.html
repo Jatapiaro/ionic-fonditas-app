@@ -12,7 +12,7 @@
   <ion-card (click)="changePhoto();">
     <img class="img-filtered" [src]="restaurant.photo_dummy"/>
     <div *ngIf="!imageText();" text-wrap class="card-title">Pulsa para añadir la foto de tu fonda</div>
-    <div *ngIf="imageText();" text-wrap class="card-title">{{restaurant.name}}</div>
+    <div *ngIf="imageText();" text-wrap class="card-title">{{ restaurant.name }}</div>
   </ion-card>
 
   <ion-row class="account-form">
