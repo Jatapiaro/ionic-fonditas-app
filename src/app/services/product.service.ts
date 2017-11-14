@@ -20,4 +20,17 @@ export class ProductsService {
     );
   }
 
+  public productsActive( data : any ) {
+    return this.httpService.makePut('products-active', data, true).map(
+      res => {
+        localStorage.setItem( 'token', res.headers.get('Authorization') );
+        return res.json();
+      },
+      error => {
+        localStorage.setItem( 'token', error.headers.get('Authorization') );
+        console.log(error.json());
+      }
+    );
+  }
+
 }

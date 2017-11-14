@@ -38,37 +38,43 @@
     </div>
 
     <ion-list>
-      <ion-list-header text-wrap>
+      <ion-list-header *ngIf="restaurant.open" text-wrap>
         <ion-icon name="clipboard"></ion-icon>
         Menú Del Día
       </ion-list-header>
+      <ion-list-header color="danger" *ngIf="!restaurant.open" text-wrap>
+        <ion-icon name="close-circle"></ion-icon>
+        Cerrado por el momento
+      </ion-list-header>
     </ion-list>
 
-    <ion-item>
-      <ion-icon style="font-size: 25px;" color="subtle" large item-start name='icon-food'></ion-icon>
-      <h2>Entradas</h2>
-      <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.starters | listToText"></p>
-    </ion-item>
-    <ion-item>
-      <ion-icon color="subtle" large item-start name='egg'></ion-icon>
-      <h2>Intermedios</h2>
-      <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.midDish | listToText"></p>
-    </ion-item>
-    <ion-item>
-      <ion-icon color="subtle" large item-start name='restaurant'></ion-icon>
-      <h2>Plato Fuerte</h2>
-      <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.mainDish | listToText"></p>
-    </ion-item>
-    <ion-item>
-      <ion-icon color="subtle" large item-start name='ice-cream'></ion-icon>
-      <h2>Postres</h2>
-      <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.desserts | listToText"></p>
-    </ion-item>
-    <ion-item>
-      <ion-icon color="subtle" large item-start name='beer'></ion-icon>
-      <h2>Bebidas</h2>
-      <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.drinks | listToText"></p>
-    </ion-item>
+    <div *ngIf="restaurant.open">
+      <ion-item>
+        <ion-icon style="font-size: 25px;" color="subtle" large item-start name='icon-food'></ion-icon>
+        <h2>Entradas</h2>
+        <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.starters | listToText"></p>
+      </ion-item>
+      <ion-item>
+        <ion-icon color="subtle" large item-start name='egg'></ion-icon>
+        <h2>Intermedios</h2>
+        <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.midDish | listToText"></p>
+      </ion-item>
+      <ion-item>
+        <ion-icon color="subtle" large item-start name='restaurant'></ion-icon>
+        <h2>Plato Fuerte</h2>
+        <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.mainDish | listToText"></p>
+      </ion-item>
+      <ion-item>
+        <ion-icon color="subtle" large item-start name='ice-cream'></ion-icon>
+        <h2>Postres</h2>
+        <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.desserts | listToText"></p>
+      </ion-item>
+      <ion-item>
+        <ion-icon color="subtle" large item-start name='beer'></ion-icon>
+        <h2>Bebidas</h2>
+        <p text-left class="text-as-paragraph" [innerHtml]="restaurant.dayMenu.drinks | listToText"></p>
+      </ion-item>
+    </div>
 
     <ion-row no-padding>
       <ion-col col-4>
@@ -77,8 +83,14 @@
           Favorito
         </button>
       </ion-col>
-      <ion-col col-4 text-center>
+      <ion-col *ngIf="restaurant.open" col-4 text-center>
         <button (click)="goToOrder(restaurant);" ion-button clear small icon-start>
+          <ion-icon name='list-box'></ion-icon>
+          Ordenar
+        </button>
+      </ion-col>
+      <ion-col *ngIf="!restaurant.open" col-4 text-center>
+        <button color="danger" ion-button clear small icon-start>
           <ion-icon name='list-box'></ion-icon>
           Ordenar
         </button>

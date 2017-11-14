@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { IonicPage, NavController, NavParams, LoadingController } from 'ionic-angular';
 import { UserService } from '../../app/services/user.service';
 import { CreateProductPage } from '../create-product/create-product';
 import { MyProductsPage } from '../my-products/my-products';
@@ -25,7 +25,8 @@ export class AdministrationDashboardPage {
 
   constructor(public navCtrl: NavController,
     public navParams: NavParams,
-    private userService : UserService) {
+    private userService : UserService,
+    private loadingCtrl : LoadingController) {
   }
 
   ionViewDidLoad() {
@@ -37,14 +38,21 @@ export class AdministrationDashboardPage {
   }
 
   updatePageData(){
+    let loading = this.loadingCtrl.create({
+      content: 'Espera por favor...',
+      spinner: 'bubbles'
+    });
+    loading.present();
     this.userService.myRestaurant().subscribe(
       restaurant => {
         this.restaurant = restaurant;
-        this.orderDishes();
         console.log(this.restaurant);
+        this.orderDishes();
+        loading.dismiss();
       },
       error => {
         console.log(error);
+        loading.dismiss();
       }
     );
   }
@@ -54,7 +62,6 @@ export class AdministrationDashboardPage {
       restaurant => {
         this.restaurant = restaurant;
         this.orderDishes();
-        console.log(this.restaurant);
       },
       error => {
         console.log(error);

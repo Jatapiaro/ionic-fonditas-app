@@ -67,20 +67,21 @@
 
         <ion-col col-12>
           <ion-item>
+
             <ion-row *ngIf="!item.active" float-right>
               <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
                 Publicar en el menú del día
                 <ion-icon name="add-circle"></ion-icon>
               </button>
             </ion-row>
-          </ion-item>
-          <ion-item>
+
             <ion-row *ngIf="item.active" float-right>
               <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
                 Remover del menu del día
                 <ion-icon name="close-circle"></ion-icon>
               </button>
             </ion-row>
+
           </ion-item>
         </ion-col>
 
@@ -91,7 +92,232 @@
   </ion-list>
   <!-- End of list for entries -->
 
-  <button ion-button icon-start block color="success">
+
+  <!-- List for midDish -->
+  <ion-list>
+
+
+    <ion-list-header>
+      <ion-icon name="egg"></ion-icon>
+      Intermedios
+    </ion-list-header>
+
+    <ion-card>
+
+      <ion-row *ngFor="let item of showData.midDish; let i = index;">
+
+        <ion-col col-12>
+          <ion-item>
+            <ion-avatar item-start>
+              <img *ngIf="!item.photo_url" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
+            </ion-avatar>
+            <div *ngIf="!item.sold_out">
+              <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
+          </ion-item>
+        </ion-col>
+
+        <ion-col col-12>
+          <ion-item>
+
+            <ion-row *ngIf="!item.active" float-right>
+              <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
+                Publicar en el menú del día
+                <ion-icon name="add-circle"></ion-icon>
+              </button>
+            </ion-row>
+
+            <ion-row *ngIf="item.active" float-right>
+              <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
+                Remover del menu del día
+                <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </ion-row>
+
+          </ion-item>
+        </ion-col>
+
+      </ion-row>
+
+    </ion-card>
+
+  </ion-list>
+  <!-- End of list for middish -->
+
+
+  <!-- List for mainDish -->
+  <ion-list>
+
+    <ion-list-header>
+      <ion-icon name="restaurant"></ion-icon>
+      Plato Fuerte
+    </ion-list-header>
+
+    <ion-card>
+
+      <ion-row *ngFor="let item of showData.mainDish; let i = index;">
+
+        <ion-col col-12>
+          <ion-item>
+            <ion-avatar item-start>
+              <img *ngIf="!item.photo_url" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
+            </ion-avatar>
+            <div *ngIf="!item.sold_out">
+              <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
+          </ion-item>
+        </ion-col>
+
+        <ion-col col-12>
+          <ion-item>
+
+            <ion-row *ngIf="!item.active" float-right>
+              <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
+                Publicar en el menú del día
+                <ion-icon name="add-circle"></ion-icon>
+              </button>
+            </ion-row>
+
+            <ion-row *ngIf="item.active" float-right>
+              <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
+                Remover del menu del día
+                <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </ion-row>
+
+          </ion-item>
+        </ion-col>
+
+      </ion-row>
+
+    </ion-card>
+
+  </ion-list>
+  <!-- End of list for mainDish -->
+
+
+  <!-- List for desserts -->
+  <ion-list>
+
+    <ion-list-header>
+      <ion-icon name="ice-cream"></ion-icon>
+      Postres
+    </ion-list-header>
+
+    <ion-card>
+
+      <ion-row *ngFor="let item of showData.desserts; let i = index;">
+
+        <ion-col col-12>
+          <ion-item>
+            <ion-avatar item-start>
+              <img *ngIf="!item.photo_url" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
+            </ion-avatar>
+            <div *ngIf="!item.sold_out">
+              <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
+          </ion-item>
+        </ion-col>
+
+        <ion-col col-12>
+          <ion-item>
+
+            <ion-row *ngIf="!item.active" float-right>
+              <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
+                Publicar en el menú del día
+                <ion-icon name="add-circle"></ion-icon>
+              </button>
+            </ion-row>
+
+            <ion-row *ngIf="item.active" float-right>
+              <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
+                Remover del menu del día
+                <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </ion-row>
+
+          </ion-item>
+        </ion-col>
+
+      </ion-row>
+
+    </ion-card>
+
+  </ion-list>
+  <!-- End of list for desserts -->
+
+
+  <!-- List for drinks -->
+  <ion-list>
+
+    <ion-list-header>
+      <ion-icon name="beer"></ion-icon>
+      Bebidas
+    </ion-list-header>
+
+    <ion-card>
+
+      <ion-row *ngFor="let item of showData.drinks; let i = index;">
+
+        <ion-col col-12>
+          <ion-item>
+            <ion-avatar item-start>
+              <img *ngIf="!item.photo_url" src="assets/images/food.jpg">
+              <img *ngIf="item.photo_url" [src]="item.photo_url">
+            </ion-avatar>
+            <div *ngIf="!item.sold_out">
+              <h2 text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+              <p>{{ item.price | currency:'MXN':true:'1.2-2' }}</p>
+            </div>
+            <div *ngIf="item.sold_out">
+              <h2 style="color:red;" text-wrap icon-right>{{ item.name }}<ion-icon class="icon-custom-size" name="information-circle"></ion-icon></h2>
+            </div>
+          </ion-item>
+        </ion-col>
+
+        <ion-col col-12>
+          <ion-item>
+
+            <ion-row *ngIf="!item.active" float-right>
+              <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
+                Publicar en el menú del día
+                <ion-icon name="add-circle"></ion-icon>
+              </button>
+            </ion-row>
+
+            <ion-row *ngIf="item.active" float-right>
+              <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
+                Remover del menu del día - {{item.active}}
+                <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </ion-row>
+
+          </ion-item>
+        </ion-col>
+
+      </ion-row>
+
+    </ion-card>
+
+  </ion-list>
+  <!-- End of list for drinks -->
+
+  <button (click)="confirmChanges();" ion-button icon-start block color="success">
     <ion-icon name="add-circle"></ion-icon>
     Confirmar Cambios
   </button>
