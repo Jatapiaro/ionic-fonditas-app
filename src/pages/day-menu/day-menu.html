@@ -65,23 +65,31 @@
           </ion-item>
         </ion-col>
 
-        <ion-col col-12>
-          <ion-item>
-
+        <ion-col col-12 float-right *ngIf="!open">
+          <ion-item float-right>
             <ion-row *ngIf="!item.active" float-right>
               <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
                 Publicar en el menú del día
                 <ion-icon name="add-circle"></ion-icon>
               </button>
             </ion-row>
-
             <ion-row *ngIf="item.active" float-right>
               <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
                 Remover del menu del día
                 <ion-icon name="close-circle"></ion-icon>
               </button>
             </ion-row>
+          </ion-item>
+        </ion-col>
 
+        <ion-col col-12  *ngIf="open && !item.sold_out && item.active">
+          <ion-item>
+            <ion-row *ngIf="item.active" float-right>
+              <button *ngIf="!item.sold_out" round small (click)="markAsSoldOut(item, i);" color="danger" ion-button icon-end>
+                Marcar como agotado
+              <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </ion-row>
           </ion-item>
         </ion-col>
 
@@ -122,23 +130,31 @@
           </ion-item>
         </ion-col>
 
-        <ion-col col-12>
-          <ion-item>
-
+        <ion-col col-12 float-right *ngIf="!open">
+          <ion-item float-right>
             <ion-row *ngIf="!item.active" float-right>
               <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
                 Publicar en el menú del día
                 <ion-icon name="add-circle"></ion-icon>
               </button>
             </ion-row>
-
             <ion-row *ngIf="item.active" float-right>
               <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
                 Remover del menu del día
                 <ion-icon name="close-circle"></ion-icon>
               </button>
             </ion-row>
+          </ion-item>
+        </ion-col>
 
+        <ion-col col-12  *ngIf="open && !item.sold_out && item.active">
+          <ion-item>
+            <ion-row *ngIf="item.active" float-right>
+              <button *ngIf="!item.sold_out" round small (click)="markAsSoldOut(item, i);" color="danger" ion-button icon-end>
+                Marcar como agotado
+              <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </ion-row>
           </ion-item>
         </ion-col>
 
@@ -178,23 +194,31 @@
           </ion-item>
         </ion-col>
 
-        <ion-col col-12>
-          <ion-item>
-
+        <ion-col col-12 float-right *ngIf="!open">
+          <ion-item float-right>
             <ion-row *ngIf="!item.active" float-right>
               <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
                 Publicar en el menú del día
                 <ion-icon name="add-circle"></ion-icon>
               </button>
             </ion-row>
-
             <ion-row *ngIf="item.active" float-right>
               <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
                 Remover del menu del día
                 <ion-icon name="close-circle"></ion-icon>
               </button>
             </ion-row>
+          </ion-item>
+        </ion-col>
 
+        <ion-col col-12  *ngIf="open && !item.sold_out && item.active">
+          <ion-item>
+            <ion-row *ngIf="item.active" float-right>
+              <button *ngIf="!item.sold_out" round small (click)="markAsSoldOut(item, i);" color="danger" ion-button icon-end>
+                Marcar como agotado
+              <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </ion-row>
           </ion-item>
         </ion-col>
 
@@ -234,23 +258,31 @@
           </ion-item>
         </ion-col>
 
-        <ion-col col-12>
-          <ion-item>
-
+        <ion-col col-12 float-right *ngIf="!open">
+          <ion-item float-right>
             <ion-row *ngIf="!item.active" float-right>
               <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
                 Publicar en el menú del día
                 <ion-icon name="add-circle"></ion-icon>
               </button>
             </ion-row>
-
             <ion-row *ngIf="item.active" float-right>
               <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
                 Remover del menu del día
                 <ion-icon name="close-circle"></ion-icon>
               </button>
             </ion-row>
+          </ion-item>
+        </ion-col>
 
+        <ion-col col-12  *ngIf="open && !item.sold_out && item.active">
+          <ion-item>
+            <ion-row *ngIf="item.active" float-right>
+              <button *ngIf="!item.sold_out" round small (click)="markAsSoldOut(item, i);" color="danger" ion-button icon-end>
+                Marcar como agotado
+              <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </ion-row>
           </ion-item>
         </ion-col>
 
@@ -290,23 +322,31 @@
           </ion-item>
         </ion-col>
 
-        <ion-col col-12>
-          <ion-item>
-
+        <ion-col col-12 float-right *ngIf="!open">
+          <ion-item float-right>
             <ion-row *ngIf="!item.active" float-right>
               <button round small (click)="addProductToDayMenu(item, i);" color="success" ion-button icon-end>
                 Publicar en el menú del día
                 <ion-icon name="add-circle"></ion-icon>
               </button>
             </ion-row>
-
             <ion-row *ngIf="item.active" float-right>
               <button round small (click)="removeProductFromDayMenu(item, i);" color="danger" ion-button icon-end>
-                Remover del menu del día - {{item.active}}
+                Remover del menu del día
                 <ion-icon name="close-circle"></ion-icon>
               </button>
             </ion-row>
+          </ion-item>
+        </ion-col>
 
+        <ion-col col-12  *ngIf="open && !item.sold_out && item.active">
+          <ion-item>
+            <ion-row *ngIf="item.active" float-right>
+              <button *ngIf="!item.sold_out" round small (click)="markAsSoldOut(item, i);" color="danger" ion-button icon-end>
+                Marcar como agotado
+              <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </ion-row>
           </ion-item>
         </ion-col>
 

@@ -41,6 +41,7 @@ export class DayMenuPage {
   };
 
   public dayMenu : any;
+  public open : boolean = true;
 
   public showingProducts : boolean = true;
   public showAddedAdvice : boolean = false;
@@ -52,6 +53,7 @@ export class DayMenuPage {
     private alertCtrl : AlertController,
     private loadingCtrl : LoadingController) {
     this.dayMenu = this.navParams.get('dayMenu');
+    this.open = this.navParams.get('open');
   }
 
   public refreshAll() {
@@ -126,11 +128,7 @@ export class DayMenuPage {
 
   public publishChanges() {
 
-    let ids = this.getPublishedIds();
-
-    let data = {
-      products: ids
-    };
+    let data = this.getPublishedIds();
 
     let loading = this.loadingCtrl.create({
       content: 'Espera por favor...',
@@ -152,26 +150,46 @@ export class DayMenuPage {
 
   public getPublishedIds() {
     let ids = [];
+    let sold = [];
     for ( let item of this.publishedMenu.starters ) {
       ids.push( item.id );
+      if ( item.sold_out ){
+        sold.push( item.id );
+      }
     }
 
     for ( let item of this.publishedMenu.midDish ) {
       ids.push( item.id );
+      if ( item.sold_out ){
+        sold.push( item.id );
+      }
     }
 
     for ( let item of this.publishedMenu.mainDish ) {
       ids.push( item.id );
+      if ( item.sold_out ){
+        sold.push( item.id );
+      }
     }
 
     for ( let item of this.publishedMenu.desserts ) {
       ids.push( item.id );
+      if ( item.sold_out ){
+        sold.push( item.id );
+      }
     }
 
     for ( let item of this.publishedMenu.drinks ) {
       ids.push( item.id );
+      if ( item.sold_out ){
+        sold.push( item.id );
+      }
     }
-    return ids;
+    let data = {
+      products: ids,
+      soldOuts: sold
+    }
+    return data;
   }
 
   public switchData() {
@@ -201,6 +219,10 @@ export class DayMenuPage {
       this.showRemovedAdvice = false;
     }, 1500);
     console.log(item);
+  }
+
+  public markAsSoldOut( item : any, index : number ) {
+    item.sold_out = true;
   }
 
 

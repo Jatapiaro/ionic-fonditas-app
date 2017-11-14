@@ -74,7 +74,11 @@ export class AdministrationDashboardPage {
   }
 
   public goToDayMenuPage() {
-    this.navCtrl.push( DayMenuPage, { 'dayMenu': this.restaurant.dayMenu } );
+    let data = {
+      'dayMenu': this.restaurant.dayMenu,
+      'open': this.restaurant.open
+    }
+    this.navCtrl.push( DayMenuPage, data);
   }
 
   private orderDishes() {
