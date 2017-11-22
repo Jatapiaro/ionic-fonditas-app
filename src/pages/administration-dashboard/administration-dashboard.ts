@@ -58,12 +58,19 @@ export class AdministrationDashboardPage {
   }
 
   public myRestaurantOpenClose(){
+    let loading = this.loadingCtrl.create({
+      content: 'Espera por favor...',
+      spinner: 'bubbles'
+    });
+    loading.present();
     this.userService.myRestaurantOpenClose().subscribe(
       restaurant => {
         this.restaurant = restaurant;
         this.orderDishes();
+        loading.dismiss();
       },
       error => {
+        loading.dismiss();
         console.log(error);
       }
     );
