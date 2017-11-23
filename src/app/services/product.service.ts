@@ -20,6 +20,32 @@ export class ProductsService {
     );
   }
 
+  public update ( data : any ) {
+    return this.httpService.makePut('products', data, true).map(
+      res => {
+        localStorage.setItem( 'token', res.headers.get('Authorization') );
+        return res.json().product;
+      },
+      error => {
+        localStorage.setItem( 'token', error.headers.get('Authorization') );
+        console.log(error.json());
+      }
+    );
+  }
+
+  public delete ( data : any ) {
+    return this.httpService.makePut('delete-product', data, true).map(
+      res => {
+        localStorage.setItem( 'token', res.headers.get('Authorization') );
+        return res.json();
+      },
+      error => {
+        localStorage.setItem( 'token', error.headers.get('Authorization') );
+        console.log(error.json());
+      }
+    );
+  }
+
   public productsActive( data : any ) {
     return this.httpService.makePut('products-active', data, true).map(
       res => {

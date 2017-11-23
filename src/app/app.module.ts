@@ -74,6 +74,7 @@ import { OrderDetailsPage } from '../pages/order-details/order-details';
 */
 import { AdministrationDashboardPage } from '../pages/administration-dashboard/administration-dashboard';
 import { CreateProductPage } from '../pages/create-product/create-product';
+import { UpdateProductPage } from '../pages/update-product/update-product';
 import { MyProductsPage } from '../pages/my-products/my-products';
 import { DayMenuPage } from '../pages/day-menu/day-menu';
 
@@ -120,6 +121,7 @@ import { AgmCoreModule } from '@agm/core';
     CreateProductPage,
     MyProductsPage,
     DayMenuPage,
+    UpdateProductPage,
     //Pipes,
     LisToTextPipe,
   ],
@@ -159,6 +161,7 @@ import { AgmCoreModule } from '@agm/core';
     CreateProductPage,
     MyProductsPage,
     DayMenuPage,
+    UpdateProductPage,
   ],
   providers: [
     StatusBar,
