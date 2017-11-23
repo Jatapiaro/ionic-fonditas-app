@@ -14,7 +14,7 @@
 
 
 <ion-content padding>
-  <ion-card *ngFor="let restaurant of restaurants">
+  <ion-card *ngFor="let restaurant of restaurants; let i = index;">
 
     <ion-item>
       <ion-fab middle right>
@@ -77,9 +77,9 @@
     </div>
 
     <ion-row no-padding>
-      <ion-col col-4>
-        <button ion-button clear small icon-start>
-          <ion-icon name='star'></ion-icon>
+      <ion-col>
+        <button (click)="deleteFavourite(restaurant, i);" color="danger" ion-button clear small icon-start>
+          <ion-icon name='close'></ion-icon>
           Favorito
         </button>
       </ion-col>
