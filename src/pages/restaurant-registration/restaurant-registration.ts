@@ -161,7 +161,7 @@ export class RestaurantRegistrationPage {
             localStorage.setItem('token', `Bearer ${res.token}`);
             this.authenticationService.refreshUser();
             this.locationService.resetLocationObject();
-            this.navCtrl.push( TabsPage );
+            this.navCtrl.push( TabsPage, { selectedTab: 2 } );
           },
           error => {
             console.log(error);
